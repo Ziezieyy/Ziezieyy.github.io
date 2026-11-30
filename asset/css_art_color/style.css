@@ -2,7 +2,7 @@
   color-scheme: light;
   font-family: Arial, Helvetica, sans-serif;
   color: #111;
-  background: #fff;
+  background: #FFFAF0;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -50,12 +50,19 @@ a:focus-visible {
 .wordmark {
   grid-column: 2;
   justify-self: center;
+  color: #001D00;
   font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: -0.04em;
   text-decoration: none;
   white-space: nowrap;
   animation: slideDownReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: scale 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wordmark:hover,
+.wordmark:focus-visible {
+  scale: 1.12;
 }
 
 nav {
@@ -97,6 +104,10 @@ nav a:focus-visible::after {
   transform: scaleX(1);
 }
 
+nav a[aria-current="page"] {
+  font-weight: 700;
+}
+
 .page-end a:hover {
   text-decoration: underline;
 }
@@ -118,6 +129,7 @@ nav a:focus-visible::after {
 }
 
 .bio-heading h1 {
+  color: #001D00;
   animation: clipSlideUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
 }
 
@@ -276,7 +288,8 @@ h1 {
 }
 
 .academic-page,
-.work-page {
+.work-page,
+.contact-page {
   border-top: 0;
   padding-top: clamp(56px, 9vw, 112px);
   padding-bottom: clamp(64px, 10vw, 104px);
@@ -472,6 +485,31 @@ h1 {
   text-decoration: underline;
 }
 
+@media (min-width: 641px) {
+  .work-page,
+  .work-page .section-body {
+    max-width: 100%;
+  }
+
+  .video-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    padding-top: 28px;
+  }
+
+  .video-item {
+    padding: 0;
+    border-bottom: 0;
+    align-items: start;
+    text-align: left;
+  }
+
+  .video-thumb {
+    max-width: none;
+  }
+}
+
 .contact {
   padding-bottom: 72px;
 }
@@ -605,10 +643,12 @@ h1 {
   .portrait-frame,
   .bio-about,
   .academic-page,
-  .work-page {
+  .work-page,
+  .contact-page {
     animation: none;
   }
 
+  .wordmark,
   nav a::after {
     transition: none;
   }
@@ -623,7 +663,7 @@ h1 {
   margin: 0;
   padding: 0 clamp(20px, 6vw, 84px);
   background: #0b0b0b;
-  color: #fff;
+  color: #FFFAF0;
 }
 
 .coming-header,
@@ -692,11 +732,11 @@ h1 {
 
 .coming-outline {
   color: transparent;
-  -webkit-text-stroke: 1.5px #fff;
+  -webkit-text-stroke: 1.5px #FFFAF0;
 }
 
 .coming-period {
-  color: #fff;
+  color: #FFFAF0;
   -webkit-text-stroke: 0;
 }
 
