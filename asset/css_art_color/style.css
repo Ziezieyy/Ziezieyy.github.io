@@ -125,9 +125,9 @@ nav a[aria-current="page"] {
 
 .bio-hero {
   display: grid;
-  grid-template-columns: 1fr minmax(220px, 300px);
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 440px);
   align-items: center;
-  gap: clamp(28px, 5vw, 56px);
+  gap: clamp(24px, 4vw, 40px);
 }
 
 .bio-heading .eyebrow {
@@ -137,24 +137,134 @@ nav a[aria-current="page"] {
 
 .bio-heading h1 {
   color: #001D00;
-  animation: clipSlideUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+.type-line {
+  display: inline-block;
+  min-height: 0.88em;
+}
+
+.type-line.is-typing::after {
+  content: "";
+  display: inline-block;
+  width: 0.055em;
+  height: 0.78em;
+  margin-left: 0.04em;
+  background: currentColor;
+  vertical-align: -0.02em;
+  animation: caretBlink 0.75s step-end infinite;
+}
+
+@keyframes caretBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.bio-portrait {
+  margin: 0;
+  width: 100%;
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .portrait-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 10 / 11;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: cardFadeIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1s both;
+}
+
+.portrait-frame:hover {
+  transform: translateY(-4px);
+}
+
+.portrait-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: perspective(1200px) rotateY(0deg);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.portrait-frame.is-flipped .portrait-card {
+  transform: perspective(1200px) rotateY(180deg);
+}
+
+.portrait-face {
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
-  aspect-ratio: 4 / 5;
-  border: 1px solid #d8d8d8;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.14),
+    0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.portrait-front {
   background: #fafafa;
-  color: #888;
-  font-size: 0.72rem;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.portrait-back {
+  background: #6a081b;
+  border: 1px solid rgba(225, 225, 123, 0.25);
+  color: #e1e17b;
+  padding: clamp(24px, 4vw, 40px);
+  text-align: center;
+  box-shadow:
+    inset 0 0 0 1px rgba(225, 225, 123, 0.18),
+    0 16px 40px rgba(0, 0, 0, 0.18);
+  transform: rotateY(180deg);
+}
+
+.portrait-quote {
+  display: block;
+  margin: 0;
+  font-family: Georgia, "Times New Roman", Baskerville, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  text-transform: lowercase;
+}
+
+.portrait-credit {
+  margin: 12px 0 0;
+  color: #656565;
+  font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.13em;
-  text-transform: uppercase;
-  overflow: hidden;
-  animation: frameReveal 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+  text-transform: lowercase;
+  text-align: center;
+  animation: clipSlideUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.06s both;
 }
 
 .portrait-frame img {
@@ -1083,8 +1193,12 @@ body.project-modal-body {
     gap: 28px;
   }
 
+  .bio-portrait {
+    max-width: 340px;
+  }
+
   .portrait-frame {
-    max-width: 280px;
+    max-width: none;
   }
 
   .intro {
@@ -1162,6 +1276,7 @@ body.project-modal-body {
   .bio-heading .eyebrow,
   .bio-heading h1,
   .portrait-frame,
+  .portrait-credit,
   .bio-about,
   .academic-page,
   .work-page,
@@ -1170,6 +1285,7 @@ body.project-modal-body {
   }
 
   .wordmark,
+  .portrait-card,
   .glass-close,
   .stack-chip,
   .carousel-dot,

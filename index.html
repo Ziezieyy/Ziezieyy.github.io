@@ -25,12 +25,30 @@
         <div class="bio-hero">
           <div class="bio-heading">
             <p class="eyebrow">Biography</p>
-            <h1 id="page-title">Zakwan<br>Norman<span class="period">.</span></h1>
+            <h1 id="page-title" aria-label="Zakwan Norman.">
+              <span class="type-line" id="type-zakwan">Zakwan</span><br>
+              <span class="type-line" id="type-norman">Norman<span class="period">.</span></span>
+            </h1>
           </div>
-          <div class="portrait-frame" aria-label="Portrait image frame">
-            <!-- Replace with <img src="path/to/photo.jpg" alt="Zakwan Norman"> when ready -->
-            <span>Image Frame</span>
-          </div>
+          <figure class="bio-portrait">
+            <button
+              type="button"
+              class="portrait-frame"
+              id="portrait-flip"
+              aria-pressed="false"
+              aria-label="Flip portrait to reveal quote"
+            >
+              <span class="portrait-card">
+                <span class="portrait-face portrait-front">
+                  <img src="asset/images/profile_portrait.jpg" alt="Zakwan Norman">
+                </span>
+                <span class="portrait-face portrait-back">
+                  <span class="portrait-quote">“don't tell your plans, show your result”</span>
+                </span>
+              </span>
+            </button>
+            <figcaption class="portrait-credit">photographed by ainul najihah</figcaption>
+          </figure>
         </div>
 
         <div class="bio-about">
@@ -48,5 +66,64 @@
     <footer class="page-end">
       <span>zakwan norman</span>
     </footer>
+
+    <script>
+      (function () {
+        var flipBtn = document.getElementById("portrait-flip");
+        if (flipBtn) {
+          flipBtn.addEventListener("click", function () {
+            var flipped = flipBtn.classList.toggle("is-flipped");
+            flipBtn.setAttribute("aria-pressed", flipped ? "true" : "false");
+          });
+        }
+
+        var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reducedMotion) return;
+
+        var titleEl = document.getElementById("page-title");
+        var line1 = document.getElementById("type-zakwan");
+        var line2 = document.getElementById("type-norman");
+        if (!titleEl || !line1 || !line2) return;
+
+        titleEl.style.minHeight = titleEl.getBoundingClientRect().height + "px";
+        line1.textContent = "";
+        line2.textContent = "";
+
+        function typeText(el, text, charMs, withPeriod, done) {
+          var i = 0;
+          el.classList.add("is-typing");
+          function step() {
+            if (i < text.length) {
+              el.textContent += text.charAt(i);
+              i += 1;
+              window.setTimeout(step, charMs);
+            } else {
+              if (withPeriod) {
+                var dot = document.createElement("span");
+                dot.className = "period";
+                dot.textContent = ".";
+                el.appendChild(dot);
+              }
+              if (done) done();
+            }
+          }
+          step();
+        }
+
+        window.setTimeout(function () {
+          typeText(line1, "Zakwan", 42, false, function () {
+            line1.classList.remove("is-typing");
+          });
+        }, 1000);
+
+        window.setTimeout(function () {
+          typeText(line2, "Norman", 42, true, function () {
+            window.setTimeout(function () {
+              line2.classList.remove("is-typing");
+            }, 500);
+          });
+        }, 2000);
+      })();
+    </script>
   </body>
 </html>
