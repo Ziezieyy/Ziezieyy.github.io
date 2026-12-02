@@ -370,8 +370,49 @@ h1 {
   border-bottom: 0;
 }
 
+.record-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.record-logo {
+  display: block;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.record-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.record-school {
+  margin-top: 2px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #111;
+}
+
+.record-sub {
+  font-size: 0.78rem;
+  color: #656565;
+}
+
+.record-years {
+  margin-top: 2px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #52a447;
+  font-variant-numeric: tabular-nums;
+}
+
 .record-result {
   font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
 }
 
 .records.timeline {
@@ -384,8 +425,8 @@ h1 {
   content: "";
   position: absolute;
   left: 4px;
-  top: 26px;
-  bottom: 26px;
+  top: 24px;
+  bottom: 24px;
   width: 1px;
   background: #d8d8d8;
 }
@@ -398,12 +439,11 @@ h1 {
   content: "";
   position: absolute;
   left: -28px;
-  top: 50%;
+  top: 22px;
   width: 9px;
   height: 9px;
   border-radius: 50%;
   background: #111;
-  transform: translateY(-50%);
 }
 
 .work-item {
