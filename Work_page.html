@@ -9,8 +9,33 @@
     >
     <title>Work and Contribution — zakwan norman</title>
     <link rel="stylesheet" href="asset/css_art_color/style.css">
+    <script>
+      (function () {
+        try {
+          var y = sessionStorage.getItem("returnScrollY");
+          if (y !== null) {
+            sessionStorage.removeItem("returnScrollY");
+            document.addEventListener("DOMContentLoaded", function () {
+              var html = document.documentElement;
+              var prev = html.style.scrollBehavior;
+              html.style.scrollBehavior = "auto";
+              window.scrollTo(0, parseFloat(y) || 0);
+              requestAnimationFrame(function () {
+                html.style.scrollBehavior = prev;
+              });
+            });
+          }
+          document.addEventListener("click", function (event) {
+            var link = event.target.closest('a[href="project1_page.html"]');
+            if (link) {
+              sessionStorage.setItem("workScrollY", String(window.scrollY || 0));
+            }
+          });
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body>
+  <body class="work-page-body">
     <header class="site-header">
       <a class="wordmark" href="index.html" aria-label="zakwan norman, back to biography">zakwan norman</a>
       <nav aria-label="Main navigation">
@@ -27,6 +52,38 @@
           <h1 class="section-heading" id="work-title">Work and contribution</h1>
         </div>
         <div class="section-body">
+          <div class="project-section">
+            <div class="work-item">
+              <div>
+                <p class="eyebrow">Featured</p>
+                <h2>Project</h2>
+                <p>Selected software and web interface projects.</p>
+              </div>
+            </div>
+
+            <ul class="project-list">
+              <li class="project-item">
+                <a
+                  class="project-thumb"
+                  href="project1_page.html"
+                  aria-label="View Faculty Club Event Management System (Website reimagined) project details"
+                >
+                  <img
+                    src="asset/images/fcems-preview.jpg"
+                    alt="Faculty Club Event Management System interface preview"
+                  >
+                </a>
+                <div class="project-meta">
+                  <p class="eyebrow">UTeM · Workshop 1</p>
+                  <a class="project-title" href="project1_page.html">
+                    Faculty Club Event Management System (Website reimagined)
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </li>
+            </ul>
+          </div>
+
           <div class="work-item">
             <div>
               <p class="eyebrow">Created work</p>
