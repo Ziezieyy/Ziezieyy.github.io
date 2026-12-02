@@ -502,6 +502,143 @@ h1 {
   text-decoration: underline;
 }
 
+.video-carousel {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid #d8d8d8;
+}
+
+.video-carousel-viewport {
+  overflow: hidden;
+  width: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+
+.video-carousel-viewport:active {
+  cursor: grabbing;
+}
+
+.video-carousel .video-track {
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  border-top: 0;
+  will-change: transform;
+}
+
+.video-carousel .video-item {
+  flex: 0 0 100%;
+  padding: 0;
+  border-bottom: 0;
+}
+
+.video-carousel .video-thumb {
+  max-width: none;
+}
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.carousel-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 18px;
+  border-radius: 999px;
+  background: rgba(17, 17, 17, 0.06);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(17, 17, 17, 0.06);
+}
+
+.carousel-dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(17, 17, 17, 0.25);
+  cursor: pointer;
+  overflow: hidden;
+  transition: width 0.35s cubic-bezier(0.32, 0.72, 0, 1), background 0.25s ease;
+}
+
+.carousel-dot:hover {
+  background: rgba(17, 17, 17, 0.45);
+}
+
+.carousel-dot.is-active {
+  width: 38px;
+  background: rgba(17, 17, 17, 0.16);
+}
+
+.carousel-dot-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #111;
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+@keyframes dotProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.carousel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  background: rgba(17, 17, 17, 0.06);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  color: #111;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.carousel-btn:hover,
+.carousel-btn:focus-visible {
+  background: rgba(17, 17, 17, 0.12);
+  transform: scale(1.06);
+}
+
+.carousel-toggle .icon-play {
+  display: none;
+}
+
+.video-carousel.is-paused .carousel-toggle .icon-pause {
+  display: none;
+}
+
+.video-carousel.is-paused .carousel-toggle .icon-play {
+  display: block;
+}
+
+.video-carousel.is-paused .carousel-dot.is-active .carousel-dot-fill {
+  transform: scaleX(0.35);
+}
+
 .project-section {
   margin-bottom: 56px;
   padding-bottom: 48px;
@@ -740,6 +877,20 @@ body.project-modal-body {
     padding-top: 28px;
   }
 
+  .video-carousel .video-track {
+    display: flex;
+    gap: 24px;
+    padding-top: 0;
+  }
+
+  .video-carousel .video-item {
+    flex: 0 0 calc((100% - 48px) / 3);
+    padding: 0;
+    border-bottom: 0;
+    align-items: start;
+    text-align: left;
+  }
+
   .video-item,
   .project-item {
     padding: 0;
@@ -897,6 +1048,8 @@ body.project-modal-body {
   .wordmark,
   .glass-close,
   .stack-chip,
+  .carousel-dot,
+  .carousel-btn,
   nav a::after {
     transition: none;
   }
