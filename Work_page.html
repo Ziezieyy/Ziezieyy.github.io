@@ -69,7 +69,7 @@
                   aria-label="View Faculty Club Event Management System (Website reimagined) project details"
                 >
                   <img
-                    src="asset/images/fcems-preview.jpg"
+                    src="asset/images/fcems-thumb.jpg"
                     alt="Faculty Club Event Management System interface preview"
                   >
                 </a>
@@ -446,7 +446,6 @@
       (function () {
         var DURATION_MS = 5000;
         var SLIDE_EASE = "transform 0.72s cubic-bezier(0.32, 0.72, 0, 1)";
-        var CLONE_COUNT = 3;
 
         var carousel = document.getElementById("video-carousel");
         var viewport = document.getElementById("video-carousel-viewport");
@@ -458,47 +457,81 @@
         if (!carousel || !viewport || !track || !dotsWrap) return;
 
         var originals = Array.prototype.slice.call(track.children);
-        var total = originals.length;
-        if (total <= 1) return;
+        var originalCount = originals.length;
+        if (originalCount <= 1) return;
 
         var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var singleMq = window.matchMedia ? window.matchMedia("(max-width: 950px) and (max-height: 520px) and (orientation: landscape)") : null;
+        var stackedMq = window.matchMedia ? window.matchMedia("(max-width: 900px)") : null;
+
+        function getLayoutMode() {
+          if (singleMq && singleMq.matches) return "single";
+          if (stackedMq ? stackedMq.matches : window.innerWidth <= 900) return "stacked";
+          return "desktop";
+        }
+
+        var layoutMode = getLayoutMode();
+        var total = layoutMode === "stacked" ? Math.ceil(originalCount / 2) : originalCount;
         var currentIndex = 0;
         var isPaused = Boolean(reducedMotion);
         var isDragging = false;
         var suppressClick = false;
         var timerId = null;
-
-        for (var c = 0; c < Math.min(CLONE_COUNT, total); c++) {
-          var clone = originals[c].cloneNode(true);
-          clone.setAttribute("aria-hidden", "true");
-          clone.querySelectorAll("a").forEach(function (a) {
-            a.setAttribute("tabindex", "-1");
-          });
-          track.appendChild(clone);
-        }
-
         var dots = [];
-        for (var i = 0; i < total; i++) {
-          (function (idx) {
-            var dot = document.createElement("button");
-            dot.type = "button";
-            dot.className = "carousel-dot";
-            dot.setAttribute("role", "tab");
-            dot.setAttribute("aria-label", "Show video " + (idx + 1) + " of " + total);
-            var fill = document.createElement("span");
-            fill.className = "carousel-dot-fill";
-            dot.appendChild(fill);
-            dot.addEventListener("click", function () {
-              goTo(idx, true);
-              resetTimer();
+
+        function buildCarousel() {
+          layoutMode = getLayoutMode();
+          total = layoutMode === "stacked" ? Math.ceil(originalCount / 2) : originalCount;
+
+          Array.prototype.slice.call(track.querySelectorAll(".is-clone")).forEach(function (node) {
+            node.parentNode.removeChild(node);
+          });
+
+          var cloneCount = layoutMode === "single" ? 1 : (layoutMode === "stacked" ? 2 : 3);
+          for (var c = 0; c < Math.min(cloneCount, originalCount); c++) {
+            var clone = originals[c].cloneNode(true);
+            clone.classList.add("is-clone");
+            clone.setAttribute("aria-hidden", "true");
+            clone.querySelectorAll("a").forEach(function (a) {
+              a.setAttribute("tabindex", "-1");
             });
-            dotsWrap.appendChild(dot);
-            dots.push(dot);
-          })(i);
+            track.appendChild(clone);
+          }
+
+          dotsWrap.innerHTML = "";
+          dots = [];
+          for (var i = 0; i < total; i++) {
+            (function (idx) {
+              var dot = document.createElement("button");
+              dot.type = "button";
+              dot.className = "carousel-dot";
+              dot.setAttribute("role", "tab");
+              dot.setAttribute("aria-label", "Show slide " + (idx + 1) + " of " + total);
+              var fill = document.createElement("span");
+              fill.className = "carousel-dot-fill";
+              dot.appendChild(fill);
+              dot.addEventListener("click", function () {
+                goTo(idx, true);
+                resetTimer();
+              });
+              dotsWrap.appendChild(dot);
+              dots.push(dot);
+            })(i);
+          }
+
+          if (currentIndex >= total) {
+            currentIndex = currentIndex % total;
+          }
         }
 
         function getStepPx() {
           var items = track.children;
+          if (layoutMode === "stacked") {
+            if (items.length >= 3) {
+              return items[2].offsetLeft - items[0].offsetLeft;
+            }
+            return items[0] ? items[0].getBoundingClientRect().width : 0;
+          }
           if (items.length >= 2) {
             return items[1].offsetLeft - items[0].offsetLeft;
           }
@@ -676,9 +709,17 @@
         }, true);
 
         window.addEventListener("resize", function () {
+          var nextMode = getLayoutMode();
+          if (nextMode !== layoutMode) {
+            var activeVideo = layoutMode === "stacked" ? ((currentIndex * 2) % originalCount) : (currentIndex % originalCount);
+            currentIndex = nextMode === "stacked" ? Math.floor(activeVideo / 2) : activeVideo;
+            buildCarousel();
+            updateDots();
+          }
           setPosition(currentIndex % total, false);
         });
 
+        buildCarousel();
         syncToggleUI();
         setPosition(0, false);
         updateDots();
