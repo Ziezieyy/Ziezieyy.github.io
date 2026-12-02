@@ -36,7 +36,7 @@
               class="portrait-frame"
               id="portrait-flip"
               aria-pressed="false"
-              aria-label="Flip portrait to reveal quote"
+              aria-label="Hover to peek and click to reveal quote"
             >
               <span class="portrait-card">
                 <span class="portrait-face portrait-front">
@@ -71,9 +71,83 @@
       (function () {
         var flipBtn = document.getElementById("portrait-flip");
         if (flipBtn) {
-          flipBtn.addEventListener("click", function () {
-            var flipped = flipBtn.classList.toggle("is-flipped");
-            flipBtn.setAttribute("aria-pressed", flipped ? "true" : "false");
+          var isRevealed = false;
+          var isHovered = false;
+          var lastX = null;
+          var lastY = null;
+          var PEEK_RADIUS = 76;
+          var expandTimer = null;
+
+          function updateCoords(clientX, clientY) {
+            var rect = flipBtn.getBoundingClientRect();
+            lastX = Math.max(0, Math.min(rect.width, clientX - rect.left));
+            lastY = Math.max(0, Math.min(rect.height, clientY - rect.top));
+            flipBtn.style.setProperty("--peek-x", lastX + "px");
+            flipBtn.style.setProperty("--peek-y", lastY + "px");
+            return rect;
+          }
+
+          function getMaxRadius(rect, x, y) {
+            var dx = Math.max(x, rect.width - x);
+            var dy = Math.max(y, rect.height - y);
+            return Math.ceil(Math.hypot(dx, dy)) + 42;
+          }
+
+          flipBtn.addEventListener("pointerenter", function (event) {
+            if (event.pointerType === "touch" || isRevealed) return;
+            isHovered = true;
+            flipBtn.classList.remove("is-tracking", "is-expanding");
+            updateCoords(event.clientX, event.clientY);
+            flipBtn.style.setProperty("--peek-r", PEEK_RADIUS + "px");
+          });
+
+          flipBtn.addEventListener("pointermove", function (event) {
+            if (event.pointerType === "touch" || isRevealed) return;
+            isHovered = true;
+            if (!flipBtn.classList.contains("is-expanding")) {
+              flipBtn.classList.add("is-tracking");
+            }
+            updateCoords(event.clientX, event.clientY);
+            flipBtn.style.setProperty("--peek-r", PEEK_RADIUS + "px");
+          });
+
+          flipBtn.addEventListener("pointerleave", function () {
+            isHovered = false;
+            flipBtn.classList.remove("is-tracking");
+            if (!isRevealed) {
+              flipBtn.classList.remove("is-expanding");
+              flipBtn.style.setProperty("--peek-r", "0px");
+            }
+          });
+
+          flipBtn.addEventListener("click", function (event) {
+            var rect = flipBtn.getBoundingClientRect();
+            if (event.clientX || event.clientY) {
+              updateCoords(event.clientX, event.clientY);
+            } else if (lastX === null || lastY === null) {
+              lastX = rect.width / 2;
+              lastY = rect.height / 2;
+              flipBtn.style.setProperty("--peek-x", lastX + "px");
+              flipBtn.style.setProperty("--peek-y", lastY + "px");
+            }
+
+            if (expandTimer) window.clearTimeout(expandTimer);
+            flipBtn.classList.remove("is-tracking");
+            flipBtn.classList.add("is-expanding");
+
+            isRevealed = !isRevealed;
+            flipBtn.classList.toggle("is-revealed", isRevealed);
+            flipBtn.setAttribute("aria-pressed", isRevealed ? "true" : "false");
+
+            if (isRevealed) {
+              flipBtn.style.setProperty("--peek-r", getMaxRadius(rect, lastX, lastY) + "px");
+            } else {
+              flipBtn.style.setProperty("--peek-r", isHovered ? PEEK_RADIUS + "px" : "0px");
+            }
+
+            expandTimer = window.setTimeout(function () {
+              flipBtn.classList.remove("is-expanding");
+            }, 660);
           });
         }
 
