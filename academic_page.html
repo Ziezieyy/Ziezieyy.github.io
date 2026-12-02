@@ -7,7 +7,7 @@
       name="description"
       content="Academic history of Zakwan Norman."
     >
-    <title>Academic — zakwan norman</title>
+    <title>Academic | zakwan norman</title>
     <link rel="stylesheet" href="asset/css_art_color/style.css">
   </head>
   <body>
@@ -33,7 +33,95 @@
               <span class="record-result">3.84</span>
             </li>
             <li>
-              <span class="record-name">Matriculation</span>
+              <div class="record-main">
+                <img
+                  class="record-logo"
+                  src="asset/images/icon/kml_icon.png"
+                  alt="Matriculation logo"
+                >
+                <div class="record-info">
+                  <span class="record-name">Matriculation</span>
+                  <span class="record-school">Kolej Matrikulasi Labuan</span>
+                  <span class="record-sub">pre-university</span>
+                  <span class="record-years">2023-2024</span>
+                  <div class="archivement-folder-collapse">
+                    <div class="archivement-folder-collapse-inner">
+                      <ul class="archivement-cert-list" aria-label="Matriculation certifications">
+                        <li>
+                          <button
+                            type="button"
+                            class="archivement-cert-btn"
+                            data-cert-src="asset/images/archivement%20(cert)/Matrics%20Cert/Clash%20Of%20Mathematic.png"
+                            data-cert-alt="Clash Of Mathematic"
+                          >
+                            CLASH OF MATHEMATIC
+                          </button>
+                        </li>
+                        <li>
+                          <button
+                            type="button"
+                            class="archivement-cert-btn"
+                            data-cert-src="asset/images/archivement%20(cert)/Matrics%20Cert/Elemental%20Personal.png"
+                            data-cert-alt="Elemental Personal"
+                          >
+                            ELEMENTAL PERSONAL
+                          </button>
+                        </li>
+                        <li>
+                          <button
+                            type="button"
+                            class="archivement-cert-btn"
+                            data-cert-src="asset/images/archivement%20(cert)/Matrics%20Cert/Elemental%20Visionary.png"
+                            data-cert-alt="Elemental Visionary"
+                          >
+                            ELEMENTAL VISIONARY
+                          </button>
+                        </li>
+                        <li>
+                          <button
+                            type="button"
+                            class="archivement-cert-btn"
+                            data-cert-src="asset/images/archivement%20(cert)/Matrics%20Cert/Fasi%20Swinburne.png"
+                            data-cert-alt="Fasi Swinburne"
+                          >
+                            SWINBURNE FACI
+                          </button>
+                        </li>
+                        <li>
+                          <button
+                            type="button"
+                            class="archivement-cert-btn"
+                            data-cert-src="asset/images/archivement%20(cert)/Matrics%20Cert/ajk%20hiasan%20%20kemerdekaan.png"
+                            data-cert-alt="ajk hiasan  kemerdekaan"
+                          >
+                            AJK HIASAN  KEMERDEKAAN
+                          </button>
+                        </li>
+                        <li>
+                          <button
+                            type="button"
+                            class="archivement-cert-btn"
+                            data-cert-src="asset/images/archivement%20(cert)/Matrics%20Cert/pert%20koir%20kebangsaan.png"
+                            data-cert-alt="pert koir kebangsaan"
+                          >
+                            PERTANDINGAN KOIR KEBANGSAAN
+                          </button>
+                        </li>
+                        <li>
+                          <button
+                            type="button"
+                            class="archivement-cert-btn"
+                            data-cert-src="asset/images/archivement%20(cert)/Matrics%20Cert/senamrobik%20hari%20sukan%20negara.png"
+                            data-cert-alt="senamrobik hari sukan negara"
+                          >
+                            SENAMROBIK HARI SUKAN NEGARA
+                          </button>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
               <span class="record-result">3.60</span>
             </li>
             <li>
@@ -48,6 +136,32 @@
                   <span class="record-school">SMK Muara Tuang</span>
                   <span class="record-sub">Sekolah Menengah Kebangsaan</span>
                   <span class="record-years">2018 - 2022</span>
+                  <div class="archivement-folder-collapse">
+                    <div class="archivement-folder-collapse-inner">
+                      <ul class="archivement-cert-list" aria-label="High school certifications">
+                        <li>
+                          <button
+                            type="button"
+                            class="archivement-cert-btn"
+                            data-cert-src="asset/images/archivement%20(cert)/Koku%20F5_compressed.png"
+                            data-cert-alt="Koku F5_compressed"
+                          >
+                            ANUGERAH MURID AKTIF KOKURIKULUM 
+                          </button>
+                        </li>
+                        <li>
+                          <button
+                            type="button"
+                            class="archivement-cert-btn"
+                            data-cert-src="asset/images/archivement%20(cert)/penolong%20Form%205_compressed.png"
+                            data-cert-alt="penolong Form 5_compressed"
+                          >
+                            PENOLONG KETUA TINGKATAN
+                          </button>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
                 </div>
               </div>
               <span class="record-result">EXCELLENT</span>
@@ -60,5 +174,231 @@
     <footer class="page-end">
       <span>zakwan norman</span>
     </footer>
+
+    <div
+      class="archivement-modal"
+      id="archivement-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Certificate preview"
+      hidden
+    >
+      <div class="backdrop-frost archivement-frost" id="archivement-frost" aria-hidden="true"></div>
+
+      <div class="glass-viewport archivement-viewport">
+        <div class="backdrop-dismiss" data-close-modal aria-label="Close certificate preview"></div>
+
+        <section class="project-glass-sheet archivement-sheet" id="archivement-sheet">
+          <div class="archivement-single-preview">
+            <img id="archivement-preview-img" src="" alt="">
+          </div>
+        </section>
+      </div>
+
+      <button
+        type="button"
+        class="glass-close archivement-glass-close"
+        id="archivement-close"
+        aria-label="Close certificate preview"
+      >
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <script>
+      (function () {
+        var SPRING = "cubic-bezier(0.32, 0.72, 0, 1)";
+        var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        var certBtns = Array.prototype.slice.call(
+          document.querySelectorAll(".archivement-cert-btn")
+        );
+        var modal = document.getElementById("archivement-modal");
+        var frost = document.getElementById("archivement-frost");
+        var sheet = document.getElementById("archivement-sheet");
+        var previewImg = document.getElementById("archivement-preview-img");
+        var closeBtn = document.getElementById("archivement-close");
+
+        if (!certBtns.length || !modal || !sheet || !previewImg || !closeBtn) return;
+
+        var isClosingModal = false;
+        var activeTrigger = null;
+
+        function clearAnims(el) {
+          if (el && el.getAnimations) {
+            el.getAnimations().forEach(function (a) {
+              a.cancel();
+            });
+          }
+        }
+
+        function animateOpen(trigger) {
+          if (reducedMotion || !sheet.animate) {
+            closeBtn.focus();
+            return;
+          }
+
+          clearAnims(frost);
+          clearAnims(sheet);
+          clearAnims(closeBtn);
+
+          var firstRect = trigger.getBoundingClientRect();
+          var lastRect = sheet.getBoundingClientRect();
+          var sx = Math.max(0.08, firstRect.width / lastRect.width);
+          var sy = Math.max(0.08, firstRect.height / lastRect.height);
+          var dx = (firstRect.left + firstRect.width / 2) - (lastRect.left + lastRect.width / 2);
+          var dy = (firstRect.top + firstRect.height / 2) - (lastRect.top + lastRect.height / 2);
+
+          if (frost) {
+            frost.animate([{ opacity: 0 }, { opacity: 1 }], {
+              duration: 420,
+              easing: SPRING,
+              fill: "forwards"
+            });
+          }
+
+          sheet.animate(
+            [
+              {
+                opacity: 0,
+                transform: "translate3d(" + dx + "px, " + dy + "px, 0) scale(" + sx + ", " + sy + ")"
+              },
+              {
+                opacity: 1,
+                transform: "translate3d(0, 0, 0) scale(1, 1)"
+              }
+            ],
+            { duration: 500, easing: SPRING, fill: "forwards" }
+          );
+
+          closeBtn.animate(
+            [
+              { opacity: 0, transform: "translateX(-50%) scale(0.84)" },
+              { opacity: 1, transform: "translateX(-50%) scale(1)" }
+            ],
+            { duration: 360, delay: 120, easing: SPRING, fill: "forwards" }
+          );
+
+          closeBtn.focus();
+        }
+
+        function openCertModal(trigger) {
+          isClosingModal = false;
+          activeTrigger = trigger;
+
+          var src = trigger.getAttribute("data-cert-src") || "";
+          var alt = trigger.getAttribute("data-cert-alt") || "";
+
+          previewImg.alt = alt;
+          modal.hidden = false;
+          document.body.style.overflow = "hidden";
+
+          if (previewImg.getAttribute("src") === src && previewImg.complete) {
+            previewImg.style.opacity = "1";
+            requestAnimationFrame(function () {
+              animateOpen(trigger);
+            });
+          } else {
+            previewImg.style.opacity = "0";
+            previewImg.onload = function () {
+              previewImg.style.opacity = "1";
+              requestAnimationFrame(function () {
+                animateOpen(trigger);
+              });
+            };
+            previewImg.src = src;
+          }
+        }
+
+        function closeCertModal() {
+          if (isClosingModal || modal.hidden) return;
+          isClosingModal = true;
+
+          var returnTarget = activeTrigger;
+
+          if (reducedMotion || !sheet.animate || !returnTarget) {
+            clearAnims(frost);
+            clearAnims(sheet);
+            clearAnims(closeBtn);
+            modal.hidden = true;
+            document.body.style.overflow = "";
+            isClosingModal = false;
+            if (returnTarget) returnTarget.focus();
+            return;
+          }
+
+          clearAnims(frost);
+          clearAnims(sheet);
+          clearAnims(closeBtn);
+
+          var firstRect = returnTarget.getBoundingClientRect();
+          var lastRect = sheet.getBoundingClientRect();
+          var sx = Math.max(0.08, firstRect.width / lastRect.width);
+          var sy = Math.max(0.08, firstRect.height / lastRect.height);
+          var dx = (firstRect.left + firstRect.width / 2) - (lastRect.left + lastRect.width / 2);
+          var dy = (firstRect.top + firstRect.height / 2) - (lastRect.top + lastRect.height / 2);
+
+          if (frost) {
+            frost.animate([{ opacity: 1 }, { opacity: 0 }], {
+              duration: 360,
+              easing: SPRING,
+              fill: "forwards"
+            });
+          }
+
+          closeBtn.animate(
+            [
+              { opacity: 1, transform: "translateX(-50%) scale(1)" },
+              { opacity: 0, transform: "translateX(-50%) scale(0.84)" }
+            ],
+            { duration: 220, easing: "ease-out", fill: "forwards" }
+          );
+
+          var anim = sheet.animate(
+            [
+              {
+                opacity: 1,
+                transform: "translate3d(0, 0, 0) scale(1, 1)"
+              },
+              {
+                opacity: 0,
+                transform: "translate3d(" + dx + "px, " + dy + "px, 0) scale(" + sx + ", " + sy + ")"
+              }
+            ],
+            { duration: 420, easing: SPRING, fill: "forwards" }
+          );
+
+          anim.onfinish = function () {
+            clearAnims(frost);
+            clearAnims(sheet);
+            clearAnims(closeBtn);
+            modal.hidden = true;
+            document.body.style.overflow = "";
+            isClosingModal = false;
+            if (returnTarget) returnTarget.focus();
+          };
+        }
+
+        certBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            openCertModal(btn);
+          });
+        });
+
+        closeBtn.addEventListener("click", closeCertModal);
+
+        modal.querySelectorAll("[data-close-modal]").forEach(function (el) {
+          el.addEventListener("click", closeCertModal);
+        });
+
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && !modal.hidden) {
+            closeCertModal();
+          }
+        });
+      })();
+    </script>
   </body>
 </html>

@@ -1423,3 +1423,323 @@ body.project-modal-body {
     gap: 10px;
   }
 }
+
+/* iOS-style blue archivement folder under year (collapsed until hover on school logo/name/info) */
+.archivement-folder-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateY(-6px) scale(0.96);
+  transform-origin: top left;
+  transition:
+    grid-template-rows 0.36s cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 0.28s ease,
+    transform 0.36s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.archivement-folder-collapse-inner {
+  overflow: hidden;
+}
+
+.record-main:hover .archivement-folder-collapse,
+.record-main:focus-within .archivement-folder-collapse {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (hover: none) {
+  .archivement-folder-collapse {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.archivement-cert-list {
+  position: relative;
+  margin: 10px 0 0;
+  padding: 0 0 0 28px;
+  list-style: none;
+}
+
+.archivement-cert-list::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 20px;
+  bottom: 20px;
+  width: 1px;
+  background: #d8d8d8;
+}
+
+.archivement-cert-list li {
+  position: relative;
+  padding: 12px 0;
+  border-bottom: 1px solid #e4e4e4;
+}
+
+.archivement-cert-list li:last-child {
+  border-bottom: 0;
+}
+
+.archivement-cert-list li::before {
+  content: "";
+  position: absolute;
+  left: -28px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #111;
+  transform: translateY(-50%);
+}
+
+.archivement-cert-btn {
+  display: inline-block;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: #111;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: zoom-in;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.archivement-cert-btn:hover,
+.archivement-cert-btn:focus-visible {
+  color: #52a447;
+  transform: translateX(3px);
+}
+
+.archivement-cert-btn:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 3px;
+}
+
+/* Archivement certificate glass modal (matches project1_page.html) */
+.archivement-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+}
+
+.archivement-modal[hidden] {
+  display: none;
+}
+
+.archivement-frost {
+  z-index: 1;
+}
+
+.archivement-viewport {
+  z-index: 2;
+  align-items: center;
+  padding: clamp(20px, 4vw, 48px) clamp(16px, 4vw, 32px) 92px;
+}
+
+.archivement-sheet {
+  width: fit-content;
+  max-width: min(92vw, 680px);
+  margin: 0;
+  padding: clamp(12px, 2vw, 18px);
+}
+
+.archivement-glass-close {
+  z-index: 10;
+  cursor: pointer;
+}
+
+.archivement-single-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.archivement-single-preview img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 150px);
+  height: auto;
+  object-fit: contain;
+  border-radius: 14px;
+  background: #fff;
+}
+
+@media (max-width: 640px) {
+  .archivement-sheet {
+    padding: 14px;
+    border-radius: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .archivement-folder-collapse,
+  .archivement-cert-btn {
+    transition: none;
+  }
+}
+
+/* iOS-style blue archivement folder under year (collapsed until hover on school logo/name/info) */
+.archivement-folder-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateY(-6px) scale(0.96);
+  transform-origin: top left;
+  transition:
+    grid-template-rows 0.36s cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 0.28s ease,
+    transform 0.36s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.archivement-folder-collapse-inner {
+  overflow: hidden;
+}
+
+.record-main:hover .archivement-folder-collapse,
+.record-main:focus-within .archivement-folder-collapse {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (hover: none) {
+  .archivement-folder-collapse {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.archivement-cert-list {
+  position: relative;
+  margin: 10px 0 0;
+  padding: 0 0 0 28px;
+  list-style: none;
+}
+
+.archivement-cert-list::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 20px;
+  bottom: 20px;
+  width: 1px;
+  background: #d8d8d8;
+}
+
+.archivement-cert-list li {
+  position: relative;
+  padding: 12px 0;
+  border-bottom: 1px solid #e4e4e4;
+}
+
+.archivement-cert-list li:last-child {
+  border-bottom: 0;
+}
+
+.archivement-cert-list li::before {
+  content: "";
+  position: absolute;
+  left: -28px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #111;
+  transform: translateY(-50%);
+}
+
+.archivement-cert-btn {
+  display: inline-block;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: #111;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: zoom-in;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.archivement-cert-btn:hover,
+.archivement-cert-btn:focus-visible {
+  color: #52a447;
+  transform: translateX(3px);
+}
+
+.archivement-cert-btn:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 3px;
+}
+
+/* Archivement certificate glass modal (matches project1_page.html) */
+.archivement-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+}
+
+.archivement-modal[hidden] {
+  display: none;
+}
+
+.archivement-frost {
+  z-index: 1;
+}
+
+.archivement-viewport {
+  z-index: 2;
+  align-items: center;
+  padding: clamp(20px, 4vw, 48px) clamp(16px, 4vw, 32px) 92px;
+}
+
+.archivement-sheet {
+  width: fit-content;
+  max-width: min(92vw, 680px);
+  margin: 0;
+  padding: clamp(12px, 2vw, 18px);
+}
+
+.archivement-glass-close {
+  z-index: 10;
+  cursor: pointer;
+}
+
+.archivement-single-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.archivement-single-preview img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 150px);
+  height: auto;
+  object-fit: contain;
+  border-radius: 14px;
+  background: #fff;
+}
+
+@media (max-width: 640px) {
+  .archivement-sheet {
+    padding: 14px;
+    border-radius: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .archivement-folder-collapse,
+  .archivement-cert-btn {
+    transition: none;
+  }
+}
