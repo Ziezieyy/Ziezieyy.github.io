@@ -46,29 +46,63 @@ a:focus-visible {
 }
 
 .site-header {
-  position: relative;
+  position: sticky;
+  top: 0;
+  z-index: 90;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   min-height: 76px;
   border-bottom: 1px solid #d8d8d8;
-  overflow: hidden;
+  background: rgba(255, 250, 240, 0.92);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  overflow: visible;
 }
 
-.mobile-page-label,
+.mobile-page-label {
+  display: inline-block;
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  align-self: center;
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: #001D00;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition:
+    opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-header.is-scrolled-past .mobile-page-label {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .nav-toggle {
   display: none;
 }
 
 .wordmark {
-  grid-column: 2;
-  justify-self: center;
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  align-self: center;
   color: #001D00;
   font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: -0.04em;
+  line-height: 1;
   text-decoration: none;
   white-space: nowrap;
+  transform-origin: left center;
   animation: slideDownReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
   transition: scale 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -80,6 +114,7 @@ a:focus-visible {
 
 nav {
   grid-column: 3;
+  grid-row: 1;
   justify-self: end;
   display: flex;
   align-items: center;
@@ -536,6 +571,15 @@ h1 {
   font-weight: 600;
   color: #52a447;
   font-variant-numeric: tabular-nums;
+}
+
+.record-result-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+  text-align: right;
 }
 
 .record-result {
@@ -1198,23 +1242,23 @@ body.project-modal-body {
   }
 
   .mobile-page-label {
-    display: inline-block;
-    grid-column: 1;
-    justify-self: start;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    align-self: center;
     font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    color: #001D00;
-    white-space: nowrap;
   }
 
   .wordmark {
-    grid-column: 2;
-    justify-self: center;
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    align-self: center;
   }
 
   .nav-toggle {
     grid-column: 3;
+    grid-row: 1;
     justify-self: end;
     display: inline-flex;
     flex-direction: column;
@@ -1260,6 +1304,7 @@ body.project-modal-body {
 
   .site-header nav {
     grid-column: 1 / -1;
+    grid-row: 2;
     justify-self: stretch;
     display: flex;
     flex-direction: column;
@@ -1311,7 +1356,10 @@ body.project-modal-body {
   }
 
   .bio-portrait {
+    width: 100%;
     max-width: 340px;
+    margin: 0 auto;
+    justify-self: center;
   }
 
   .portrait-frame {
@@ -1702,7 +1750,7 @@ body.project-modal-body {
   padding: 0;
   border-radius: 999px;
   border: 1px solid rgba(0, 29, 0, 0.16);
-  background: rgba(255, 250, 240, 0.88);
+  background: #b2eaa2;
   -webkit-backdrop-filter: blur(16px) saturate(160%);
   backdrop-filter: blur(16px) saturate(160%);
   box-shadow: 0 8px 22px rgba(0, 29, 0, 0.14);
@@ -1736,7 +1784,7 @@ body.project-modal-body {
 .back-to-top:hover,
 .back-to-top:focus-visible {
   background: #001D00;
-  color: #FFFAF0;
+  color: #b2eaa2;
   transform: translateY(-3px) scale(1.06);
   box-shadow: 0 12px 28px rgba(0, 29, 0, 0.22);
 }
@@ -1753,6 +1801,13 @@ body.project-modal-body {
 .back-to-top:focus-visible {
   outline: 2px solid #001D00;
   outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .back-to-top {
+    right: 16px;
+    bottom: max(68px, calc(48px + env(safe-area-inset-bottom, 0px)));
+  }
 }
 
 /* iOS-style blue archivement folder under year (collapsed until hover on school logo/name/info) */
@@ -1931,7 +1986,7 @@ body.project-modal-body {
   padding: 0;
   border-radius: 999px;
   border: 1px solid rgba(0, 29, 0, 0.16);
-  background: rgba(255, 250, 240, 0.88);
+  background: #b2eaa2;
   -webkit-backdrop-filter: blur(16px) saturate(160%);
   backdrop-filter: blur(16px) saturate(160%);
   box-shadow: 0 8px 22px rgba(0, 29, 0, 0.14);
@@ -1965,7 +2020,7 @@ body.project-modal-body {
 .back-to-top:hover,
 .back-to-top:focus-visible {
   background: #001D00;
-  color: #FFFAF0;
+  color: #b2eaa2;
   transform: translateY(-3px) scale(1.06);
   box-shadow: 0 12px 28px rgba(0, 29, 0, 0.22);
 }
@@ -1982,4 +2037,11 @@ body.project-modal-body {
 .back-to-top:focus-visible {
   outline: 2px solid #001D00;
   outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .back-to-top {
+    right: 16px;
+    bottom: max(68px, calc(48px + env(safe-area-inset-bottom, 0px)));
+  }
 }

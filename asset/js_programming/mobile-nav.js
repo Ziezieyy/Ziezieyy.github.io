@@ -35,6 +35,41 @@
     }
   });
 
+  var wordmark = header.querySelector(".wordmark");
+  var pageLabel = header.querySelector(".mobile-page-label");
+  var targetLabel = document.querySelector(
+    "main .section-label, main #page-title, main .bio-heading .eyebrow"
+  );
+
+  if (wordmark && !wordmark.dataset.fullText) {
+    wordmark.dataset.fullText = wordmark.textContent.trim();
+  }
+
+  function syncHeaderLabel() {
+    var scrolledPast = false;
+    if (targetLabel) {
+      var headerBottom = header.getBoundingClientRect().bottom;
+      var targetBottom = targetLabel.getBoundingClientRect().bottom;
+      scrolledPast = targetBottom <= headerBottom;
+    } else {
+      scrolledPast = window.scrollY > 120;
+    }
+
+    header.classList.toggle("is-scrolled-past", scrolledPast);
+
+    if (wordmark && pageLabel) {
+      var isMobile = window.matchMedia && window.matchMedia("(max-width: 640px)").matches;
+      wordmark.textContent =
+        scrolledPast && isMobile
+          ? "ZN."
+          : wordmark.dataset.fullText || "zakwan norman";
+    }
+  }
+
+  window.addEventListener("scroll", syncHeaderLabel, { passive: true });
+  window.addEventListener("resize", syncHeaderLabel, { passive: true });
+  syncHeaderLabel();
+
   if (!document.querySelector(".back-to-top")) {
     var topBtn = document.createElement("button");
     topBtn.type = "button";
