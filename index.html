@@ -12,8 +12,20 @@
   </head>
   <body>
     <header class="site-header">
+      <span class="mobile-page-label">Biography</span>
       <a class="wordmark" href="#top" aria-label="zakwan norman, back to top">zakwan norman</a>
-      <nav aria-label="Main navigation">
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+      <nav id="site-nav" aria-label="Main navigation">
         <a href="academic_page.html">Academic</a>
         <a href="Work_page.html">Work</a>
         <a href="contact_page.html">Contact</a>
@@ -199,5 +211,6 @@
         }, 2000);
       })();
     </script>
+    <script src="asset/js_programming/mobile-nav.js" defer></script>
   </body>
 </html>
