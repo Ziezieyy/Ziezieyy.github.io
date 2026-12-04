@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   font-family: Arial, Helvetica, sans-serif;
   color: #111;
   background: #FFFAF0;
@@ -1079,7 +1079,8 @@ main.is-page-leaving {
   border-bottom: 1px solid #d8d8d8;
 }
 
-.contribution-page .project-section:last-child {
+.contribution-page .project-section:last-child,
+.work-page .project-section:last-child {
   margin-bottom: 0;
   padding-bottom: 0;
   border-bottom: 0;
@@ -1179,6 +1180,12 @@ body.project-modal-body {
 
 .project-glass-sheet .records li {
   border-bottom-color: rgba(17, 17, 17, 0.12);
+}
+
+.project-glass-sheet .record-result {
+  flex-shrink: 1;
+  min-width: 0;
+  text-align: right;
 }
 
 .glass-close {
@@ -1352,6 +1359,91 @@ body.project-modal-body {
   color: #555;
   font-size: 0.88rem;
   line-height: 1.6;
+}
+
+.bio-highlights {
+  width: 100%;
+  margin-top: clamp(44px, 7vw, 72px);
+  padding-top: 36px;
+  border-top: 1px solid #d8d8d8;
+  text-align: center;
+}
+
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.highlight-card {
+  min-width: 0;
+}
+
+.highlight-link {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.highlight-thumb {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #e4e4e4;
+}
+
+.highlight-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.highlight-link:hover .highlight-thumb img,
+.highlight-link:focus-visible .highlight-thumb img {
+  transform: scale(1.03);
+}
+
+.highlight-link:hover .highlight-title,
+.highlight-link:focus-visible .highlight-title {
+  text-decoration: underline;
+}
+
+.highlight-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.highlight-title {
+  color: #111;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+@media (max-width: 760px) {
+  .highlights-grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin-inline: auto;
+    gap: 28px;
+    text-align: center;
+  }
+
+  .highlight-meta {
+    align-items: center;
+  }
 }
 
 .stack-chip {
@@ -1728,6 +1820,17 @@ body.project-modal-body {
 
   .project-list {
     grid-template-columns: 1fr;
+  }
+
+  .project-glass-sheet .records li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .project-glass-sheet .record-result {
+    text-align: left;
+    color: #444;
   }
 }
 
@@ -2166,178 +2269,6 @@ body.project-modal-body {
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color: #f0ede6;
-    background: #0f120f;
-  }
-
-  .site-header {
-    background: #0f120f;
-    border-bottom-color: #252a25;
-  }
-
-  .site-header.is-scrolled {
-    background: rgba(22, 26, 22, 0.82);
-    border-bottom-color: rgba(255, 255, 255, 0.1);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-  }
-
-  .wordmark,
-  .mobile-page-label,
-  h1,
-  .nav-toggle {
-    color: #e6f2e2;
-  }
-
-  .eyebrow,
-  .section-label > span,
-  .details dt,
-  .record-sub,
-  .portrait-credit,
-  .page-end {
-    color: #9da39b;
-  }
-
-  .intro-note p,
-  .section-body > p,
-  .work-item p,
-  .bio-about p,
-  .quality-card p {
-    color: #c2c7bf;
-  }
-
-  .record-school,
-  .quality-card h3,
-  .page-end a {
-    color: #f0ede6;
-  }
-
-  .content-section,
-  .bio-about,
-  .bio-qualities,
-  .video-list,
-  .project-list,
-  .video-carousel,
-  .project-section,
-  .page-end {
-    border-color: #252a25;
-  }
-
-  .records li,
-  .video-item,
-  .project-item,
-  .project-glass-sheet .records li {
-    border-bottom-color: #252a25;
-  }
-
-  .records.timeline::before {
-    background: #2e342e;
-  }
-
-  .records.timeline li::before {
-    background: #e6f2e2;
-  }
-
-  .channel-link {
-    border-bottom-color: #e6f2e2;
-  }
-
-  .portrait-frame {
-    border-color: #2a2f2a;
-    background: #161a16;
-    color: #8c918a;
-  }
-
-  .portrait-face.portrait-back {
-    background: #161a16;
-  }
-
-  .portrait-quote {
-    color: #e6f2e2;
-  }
-
-  .video-thumb,
-  .project-thumb,
-  .photo-carousel-thumb {
-    border-color: #2a2f2a;
-  }
-
-  .stack-chip,
-  .quality-card,
-  .archivement-cert-btn {
-    border-color: rgba(255, 255, 255, 0.12);
-    background: rgba(255, 255, 255, 0.05);
-    color: #f0ede6;
-  }
-
-  .stack-chip:hover,
-  .quality-card:hover,
-  .reveal-ready .quality-card.is-visible:hover,
-  .archivement-cert-btn:hover,
-  .archivement-cert-btn:focus-visible {
-    border-color: rgba(255, 255, 255, 0.24);
-    background: rgba(255, 255, 255, 0.1);
-  }
-
-  .carousel-dots,
-  .carousel-btn {
-    border-color: rgba(255, 255, 255, 0.12);
-    background: rgba(255, 255, 255, 0.07);
-    color: #f0ede6;
-  }
-
-  .carousel-btn:hover,
-  .carousel-btn:focus-visible {
-    background: rgba(255, 255, 255, 0.15);
-  }
-
-  .carousel-dot {
-    background: rgba(255, 255, 255, 0.25);
-  }
-
-  .carousel-dot:hover {
-    background: rgba(255, 255, 255, 0.45);
-  }
-
-  .carousel-dot.is-active {
-    background: rgba(255, 255, 255, 0.18);
-  }
-
-  .carousel-dot-fill {
-    background: #f0ede6;
-  }
-
-  .project-glass-sheet {
-    background: #161a16;
-    border-color: #2a2f2a;
-    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
-  }
-
-  .glass-close {
-    background: rgba(30, 35, 30, 0.72);
-    border-color: rgba(255, 255, 255, 0.18);
-    color: #f0ede6;
-  }
-
-  .glass-close:hover,
-  .glass-close:focus-visible {
-    background: rgba(45, 52, 45, 0.88);
-  }
-
-  .back-to-top {
-    border-color: rgba(255, 255, 255, 0.2);
-    background: #b2eaa2;
-    color: #001D00;
-  }
-
-  .back-to-top:hover,
-  .back-to-top:focus-visible {
-    background: #c9f2bd;
-    color: #001D00;
-  }
-}
-
 /* iOS-style blue archivement folder under year (collapsed until hover on school logo/name/info) */
 .archivement-folder-collapse {
   display: grid;
@@ -2611,177 +2542,5 @@ body.project-modal-body {
   .back-to-top {
     right: 16px;
     bottom: max(68px, calc(48px + env(safe-area-inset-bottom, 0px)));
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    color: #f0ede6;
-    background: #0f120f;
-  }
-
-  .site-header {
-    background: #0f120f;
-    border-bottom-color: #252a25;
-  }
-
-  .site-header.is-scrolled {
-    background: rgba(22, 26, 22, 0.82);
-    border-bottom-color: rgba(255, 255, 255, 0.1);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-  }
-
-  .wordmark,
-  .mobile-page-label,
-  h1,
-  .nav-toggle {
-    color: #e6f2e2;
-  }
-
-  .eyebrow,
-  .section-label > span,
-  .details dt,
-  .record-sub,
-  .portrait-credit,
-  .page-end {
-    color: #9da39b;
-  }
-
-  .intro-note p,
-  .section-body > p,
-  .work-item p,
-  .bio-about p,
-  .quality-card p {
-    color: #c2c7bf;
-  }
-
-  .record-school,
-  .quality-card h3,
-  .page-end a {
-    color: #f0ede6;
-  }
-
-  .content-section,
-  .bio-about,
-  .bio-qualities,
-  .video-list,
-  .project-list,
-  .video-carousel,
-  .project-section,
-  .page-end {
-    border-color: #252a25;
-  }
-
-  .records li,
-  .video-item,
-  .project-item,
-  .project-glass-sheet .records li {
-    border-bottom-color: #252a25;
-  }
-
-  .records.timeline::before {
-    background: #2e342e;
-  }
-
-  .records.timeline li::before {
-    background: #e6f2e2;
-  }
-
-  .channel-link {
-    border-bottom-color: #e6f2e2;
-  }
-
-  .portrait-frame {
-    border-color: #2a2f2a;
-    background: #161a16;
-    color: #8c918a;
-  }
-
-  .portrait-face.portrait-back {
-    background: #161a16;
-  }
-
-  .portrait-quote {
-    color: #e6f2e2;
-  }
-
-  .video-thumb,
-  .project-thumb,
-  .photo-carousel-thumb {
-    border-color: #2a2f2a;
-  }
-
-  .stack-chip,
-  .quality-card,
-  .archivement-cert-btn {
-    border-color: rgba(255, 255, 255, 0.12);
-    background: rgba(255, 255, 255, 0.05);
-    color: #f0ede6;
-  }
-
-  .stack-chip:hover,
-  .quality-card:hover,
-  .reveal-ready .quality-card.is-visible:hover,
-  .archivement-cert-btn:hover,
-  .archivement-cert-btn:focus-visible {
-    border-color: rgba(255, 255, 255, 0.24);
-    background: rgba(255, 255, 255, 0.1);
-  }
-
-  .carousel-dots,
-  .carousel-btn {
-    border-color: rgba(255, 255, 255, 0.12);
-    background: rgba(255, 255, 255, 0.07);
-    color: #f0ede6;
-  }
-
-  .carousel-btn:hover,
-  .carousel-btn:focus-visible {
-    background: rgba(255, 255, 255, 0.15);
-  }
-
-  .carousel-dot {
-    background: rgba(255, 255, 255, 0.25);
-  }
-
-  .carousel-dot:hover {
-    background: rgba(255, 255, 255, 0.45);
-  }
-
-  .carousel-dot.is-active {
-    background: rgba(255, 255, 255, 0.18);
-  }
-
-  .carousel-dot-fill {
-    background: #f0ede6;
-  }
-
-  .project-glass-sheet {
-    background: #161a16;
-    border-color: #2a2f2a;
-    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
-  }
-
-  .glass-close {
-    background: rgba(30, 35, 30, 0.72);
-    border-color: rgba(255, 255, 255, 0.18);
-    color: #f0ede6;
-  }
-
-  .glass-close:hover,
-  .glass-close:focus-visible {
-    background: rgba(45, 52, 45, 0.88);
-  }
-
-  .back-to-top {
-    border-color: rgba(255, 255, 255, 0.2);
-    background: #b2eaa2;
-    color: #001D00;
-  }
-
-  .back-to-top:hover,
-  .back-to-top:focus-visible {
-    background: #c9f2bd;
-    color: #001D00;
   }
 }
