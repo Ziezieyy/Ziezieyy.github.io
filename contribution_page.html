@@ -453,7 +453,8 @@
 
     <script>
       (function () {
-        var SPRING = "cubic-bezier(0.32, 0.72, 0, 1)";
+        var SPRING = "cubic-bezier(0.16, 1, 0.3, 1)";
+        var FROST_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
         var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
         var photoBtns = Array.prototype.slice.call(
@@ -469,6 +470,7 @@
 
         var isClosingModal = false;
         var activeTrigger = null;
+        var openToken = 0;
 
         function clearAnims(el) {
           if (el && el.getAnimations) {
@@ -478,8 +480,16 @@
           }
         }
 
+        function resetWillChange() {
+          if (frost) frost.style.willChange = "";
+          sheet.style.willChange = "";
+          closeBtn.style.willChange = "";
+        }
+
         function animateOpen(trigger) {
           if (reducedMotion || !sheet.animate) {
+            sheet.style.visibility = "";
+            sheet.style.opacity = "";
             closeBtn.focus();
             return;
           }
@@ -488,69 +498,109 @@
           clearAnims(sheet);
           clearAnims(closeBtn);
 
+          sheet.style.visibility = "visible";
+          sheet.style.opacity = "";
+
           var firstRect = trigger.getBoundingClientRect();
           var lastRect = sheet.getBoundingClientRect();
-          var sx = Math.max(0.08, firstRect.width / lastRect.width);
-          var sy = Math.max(0.08, firstRect.height / lastRect.height);
+          var scale = Math.max(
+            0.2,
+            Math.min(firstRect.width / lastRect.width, firstRect.height / lastRect.height)
+          );
           var dx = (firstRect.left + firstRect.width / 2) - (lastRect.left + lastRect.width / 2);
           var dy = (firstRect.top + firstRect.height / 2) - (lastRect.top + lastRect.height / 2);
 
+          if (frost) frost.style.willChange = "opacity";
+          sheet.style.willChange = "transform, opacity";
+          closeBtn.style.willChange = "transform, opacity";
+
           if (frost) {
             frost.animate([{ opacity: 0 }, { opacity: 1 }], {
-              duration: 420,
-              easing: SPRING,
+              duration: 380,
+              easing: FROST_EASE,
               fill: "forwards"
             });
           }
 
-          sheet.animate(
+          var sheetAnim = sheet.animate(
             [
               {
                 opacity: 0,
-                transform: "translate3d(" + dx + "px, " + dy + "px, 0) scale(" + sx + ", " + sy + ")"
+                transform: "translate3d(" + dx + "px, " + dy + "px, 0) scale(" + scale + ")"
               },
               {
                 opacity: 1,
-                transform: "translate3d(0, 0, 0) scale(1, 1)"
+                offset: 0.35
+              },
+              {
+                opacity: 1,
+                transform: "translate3d(0, 0, 0) scale(1)"
               }
             ],
-            { duration: 500, easing: SPRING, fill: "forwards" }
+            { duration: 480, easing: SPRING, fill: "forwards" }
           );
+
+          sheetAnim.onfinish = resetWillChange;
 
           closeBtn.animate(
             [
-              { opacity: 0, transform: "translateX(-50%) scale(0.84)" },
+              { opacity: 0, transform: "translateX(-50%) scale(0.88)" },
               { opacity: 1, transform: "translateX(-50%) scale(1)" }
             ],
-            { duration: 360, delay: 120, easing: SPRING, fill: "forwards" }
+            { duration: 340, delay: 90, easing: SPRING, fill: "forwards" }
           );
 
           closeBtn.focus();
         }
 
+        function runOpenWhenReady(trigger, token) {
+          var finish = function () {
+            if (token !== openToken || modal.hidden) return;
+            previewImg.style.opacity = "1";
+            requestAnimationFrame(function () {
+              if (token !== openToken || modal.hidden) return;
+              animateOpen(trigger);
+            });
+          };
+
+          if (previewImg.decode) {
+            previewImg.decode().then(finish, finish);
+          } else {
+            finish();
+          }
+        }
+
         function openPhotoModal(trigger) {
           isClosingModal = false;
           activeTrigger = trigger;
+          openToken += 1;
+          var token = openToken;
 
           var src = trigger.getAttribute("data-zoom-src") || "";
           var alt = trigger.getAttribute("data-zoom-alt") || "";
+
+          clearAnims(frost);
+          clearAnims(sheet);
+          clearAnims(closeBtn);
+
+          if (!reducedMotion && sheet.animate) {
+            sheet.style.visibility = "hidden";
+          }
+          if (frost) {
+            frost.style.opacity = "0";
+          }
+          closeBtn.style.opacity = "0";
 
           previewImg.alt = alt;
           modal.hidden = false;
           document.body.style.overflow = "hidden";
 
           if (previewImg.getAttribute("src") === src && previewImg.complete) {
-            previewImg.style.opacity = "1";
-            requestAnimationFrame(function () {
-              animateOpen(trigger);
-            });
+            runOpenWhenReady(trigger, token);
           } else {
             previewImg.style.opacity = "0";
             previewImg.onload = function () {
-              previewImg.style.opacity = "1";
-              requestAnimationFrame(function () {
-                animateOpen(trigger);
-              });
+              runOpenWhenReady(trigger, token);
             };
             previewImg.src = src;
           }
@@ -559,6 +609,7 @@
         function closePhotoModal() {
           if (isClosingModal || modal.hidden) return;
           isClosingModal = true;
+          openToken += 1;
 
           var returnTarget = activeTrigger;
 
@@ -566,6 +617,10 @@
             clearAnims(frost);
             clearAnims(sheet);
             clearAnims(closeBtn);
+            resetWillChange();
+            sheet.style.visibility = "";
+            if (frost) frost.style.opacity = "";
+            closeBtn.style.opacity = "";
             modal.hidden = true;
             document.body.style.overflow = "";
             isClosingModal = false;
@@ -579,15 +634,21 @@
 
           var firstRect = returnTarget.getBoundingClientRect();
           var lastRect = sheet.getBoundingClientRect();
-          var sx = Math.max(0.08, firstRect.width / lastRect.width);
-          var sy = Math.max(0.08, firstRect.height / lastRect.height);
+          var scale = Math.max(
+            0.2,
+            Math.min(firstRect.width / lastRect.width, firstRect.height / lastRect.height)
+          );
           var dx = (firstRect.left + firstRect.width / 2) - (lastRect.left + lastRect.width / 2);
           var dy = (firstRect.top + firstRect.height / 2) - (lastRect.top + lastRect.height / 2);
 
+          if (frost) frost.style.willChange = "opacity";
+          sheet.style.willChange = "transform, opacity";
+          closeBtn.style.willChange = "transform, opacity";
+
           if (frost) {
             frost.animate([{ opacity: 1 }, { opacity: 0 }], {
-              duration: 360,
-              easing: SPRING,
+              duration: 320,
+              easing: FROST_EASE,
               fill: "forwards"
             });
           }
@@ -595,29 +656,33 @@
           closeBtn.animate(
             [
               { opacity: 1, transform: "translateX(-50%) scale(1)" },
-              { opacity: 0, transform: "translateX(-50%) scale(0.84)" }
+              { opacity: 0, transform: "translateX(-50%) scale(0.88)" }
             ],
-            { duration: 220, easing: "ease-out", fill: "forwards" }
+            { duration: 200, easing: "ease-out", fill: "forwards" }
           );
 
           var anim = sheet.animate(
             [
               {
                 opacity: 1,
-                transform: "translate3d(0, 0, 0) scale(1, 1)"
+                transform: "translate3d(0, 0, 0) scale(1)"
               },
               {
                 opacity: 0,
-                transform: "translate3d(" + dx + "px, " + dy + "px, 0) scale(" + sx + ", " + sy + ")"
+                transform: "translate3d(" + dx + "px, " + dy + "px, 0) scale(" + scale + ")"
               }
             ],
-            { duration: 420, easing: SPRING, fill: "forwards" }
+            { duration: 360, easing: SPRING, fill: "forwards" }
           );
 
           anim.onfinish = function () {
             clearAnims(frost);
             clearAnims(sheet);
             clearAnims(closeBtn);
+            resetWillChange();
+            sheet.style.visibility = "";
+            if (frost) frost.style.opacity = "";
+            closeBtn.style.opacity = "";
             modal.hidden = true;
             document.body.style.overflow = "";
             isClosingModal = false;
