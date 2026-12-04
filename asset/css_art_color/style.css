@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   font-family: Arial, Helvetica, sans-serif;
   color: #111;
   background: #FFFAF0;
@@ -2106,6 +2106,178 @@ body.project-modal-body {
   }
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    color: #f0ede6;
+    background: #0f120f;
+  }
+
+  .site-header {
+    background: #0f120f;
+    border-bottom-color: #252a25;
+  }
+
+  .site-header.is-scrolled {
+    background: rgba(22, 26, 22, 0.82);
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  }
+
+  .wordmark,
+  .mobile-page-label,
+  h1,
+  .nav-toggle {
+    color: #e6f2e2;
+  }
+
+  .eyebrow,
+  .section-label > span,
+  .details dt,
+  .record-sub,
+  .portrait-credit,
+  .page-end {
+    color: #9da39b;
+  }
+
+  .intro-note p,
+  .section-body > p,
+  .work-item p,
+  .bio-about p,
+  .quality-card p {
+    color: #c2c7bf;
+  }
+
+  .record-school,
+  .quality-card h3,
+  .page-end a {
+    color: #f0ede6;
+  }
+
+  .content-section,
+  .bio-about,
+  .bio-qualities,
+  .video-list,
+  .project-list,
+  .video-carousel,
+  .project-section,
+  .page-end {
+    border-color: #252a25;
+  }
+
+  .records li,
+  .video-item,
+  .project-item,
+  .project-glass-sheet .records li {
+    border-bottom-color: #252a25;
+  }
+
+  .records.timeline::before {
+    background: #2e342e;
+  }
+
+  .records.timeline li::before {
+    background: #e6f2e2;
+  }
+
+  .channel-link {
+    border-bottom-color: #e6f2e2;
+  }
+
+  .portrait-frame {
+    border-color: #2a2f2a;
+    background: #161a16;
+    color: #8c918a;
+  }
+
+  .portrait-face.portrait-back {
+    background: #161a16;
+  }
+
+  .portrait-quote {
+    color: #e6f2e2;
+  }
+
+  .video-thumb,
+  .project-thumb,
+  .photo-carousel-thumb {
+    border-color: #2a2f2a;
+  }
+
+  .stack-chip,
+  .quality-card,
+  .archivement-cert-btn {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.05);
+    color: #f0ede6;
+  }
+
+  .stack-chip:hover,
+  .quality-card:hover,
+  .reveal-ready .quality-card.is-visible:hover,
+  .archivement-cert-btn:hover,
+  .archivement-cert-btn:focus-visible {
+    border-color: rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .carousel-dots,
+  .carousel-btn {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.07);
+    color: #f0ede6;
+  }
+
+  .carousel-btn:hover,
+  .carousel-btn:focus-visible {
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  .carousel-dot {
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  .carousel-dot:hover {
+    background: rgba(255, 255, 255, 0.45);
+  }
+
+  .carousel-dot.is-active {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .carousel-dot-fill {
+    background: #f0ede6;
+  }
+
+  .project-glass-sheet {
+    background: #161a16;
+    border-color: #2a2f2a;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+  }
+
+  .glass-close {
+    background: rgba(30, 35, 30, 0.72);
+    border-color: rgba(255, 255, 255, 0.18);
+    color: #f0ede6;
+  }
+
+  .glass-close:hover,
+  .glass-close:focus-visible {
+    background: rgba(45, 52, 45, 0.88);
+  }
+
+  .back-to-top {
+    border-color: rgba(255, 255, 255, 0.2);
+    background: #b2eaa2;
+    color: #001D00;
+  }
+
+  .back-to-top:hover,
+  .back-to-top:focus-visible {
+    background: #c9f2bd;
+    color: #001D00;
+  }
+}
+
 /* iOS-style blue archivement folder under year (collapsed until hover on school logo/name/info) */
 .archivement-folder-collapse {
   display: grid;
@@ -2347,5 +2519,177 @@ body.project-modal-body {
   .back-to-top {
     right: 16px;
     bottom: max(68px, calc(48px + env(safe-area-inset-bottom, 0px)));
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color: #f0ede6;
+    background: #0f120f;
+  }
+
+  .site-header {
+    background: #0f120f;
+    border-bottom-color: #252a25;
+  }
+
+  .site-header.is-scrolled {
+    background: rgba(22, 26, 22, 0.82);
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  }
+
+  .wordmark,
+  .mobile-page-label,
+  h1,
+  .nav-toggle {
+    color: #e6f2e2;
+  }
+
+  .eyebrow,
+  .section-label > span,
+  .details dt,
+  .record-sub,
+  .portrait-credit,
+  .page-end {
+    color: #9da39b;
+  }
+
+  .intro-note p,
+  .section-body > p,
+  .work-item p,
+  .bio-about p,
+  .quality-card p {
+    color: #c2c7bf;
+  }
+
+  .record-school,
+  .quality-card h3,
+  .page-end a {
+    color: #f0ede6;
+  }
+
+  .content-section,
+  .bio-about,
+  .bio-qualities,
+  .video-list,
+  .project-list,
+  .video-carousel,
+  .project-section,
+  .page-end {
+    border-color: #252a25;
+  }
+
+  .records li,
+  .video-item,
+  .project-item,
+  .project-glass-sheet .records li {
+    border-bottom-color: #252a25;
+  }
+
+  .records.timeline::before {
+    background: #2e342e;
+  }
+
+  .records.timeline li::before {
+    background: #e6f2e2;
+  }
+
+  .channel-link {
+    border-bottom-color: #e6f2e2;
+  }
+
+  .portrait-frame {
+    border-color: #2a2f2a;
+    background: #161a16;
+    color: #8c918a;
+  }
+
+  .portrait-face.portrait-back {
+    background: #161a16;
+  }
+
+  .portrait-quote {
+    color: #e6f2e2;
+  }
+
+  .video-thumb,
+  .project-thumb,
+  .photo-carousel-thumb {
+    border-color: #2a2f2a;
+  }
+
+  .stack-chip,
+  .quality-card,
+  .archivement-cert-btn {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.05);
+    color: #f0ede6;
+  }
+
+  .stack-chip:hover,
+  .quality-card:hover,
+  .reveal-ready .quality-card.is-visible:hover,
+  .archivement-cert-btn:hover,
+  .archivement-cert-btn:focus-visible {
+    border-color: rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .carousel-dots,
+  .carousel-btn {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.07);
+    color: #f0ede6;
+  }
+
+  .carousel-btn:hover,
+  .carousel-btn:focus-visible {
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  .carousel-dot {
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  .carousel-dot:hover {
+    background: rgba(255, 255, 255, 0.45);
+  }
+
+  .carousel-dot.is-active {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .carousel-dot-fill {
+    background: #f0ede6;
+  }
+
+  .project-glass-sheet {
+    background: #161a16;
+    border-color: #2a2f2a;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+  }
+
+  .glass-close {
+    background: rgba(30, 35, 30, 0.72);
+    border-color: rgba(255, 255, 255, 0.18);
+    color: #f0ede6;
+  }
+
+  .glass-close:hover,
+  .glass-close:focus-visible {
+    background: rgba(45, 52, 45, 0.88);
+  }
+
+  .back-to-top {
+    border-color: rgba(255, 255, 255, 0.2);
+    background: #b2eaa2;
+    color: #001D00;
+  }
+
+  .back-to-top:hover,
+  .back-to-top:focus-visible {
+    background: #c9f2bd;
+    color: #001D00;
   }
 }
