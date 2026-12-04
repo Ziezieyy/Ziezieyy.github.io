@@ -46,6 +46,8 @@
   }
 
   function syncHeaderLabel() {
+    header.classList.toggle("is-scrolled", window.scrollY > 6);
+
     var scrolledPast = false;
     if (targetLabel) {
       var headerBottom = header.getBoundingClientRect().bottom;

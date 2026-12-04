@@ -54,11 +54,28 @@ a:focus-visible {
   align-items: center;
   gap: 24px;
   min-height: 76px;
+  margin-inline: calc(50% - 50vw);
+  padding-inline: max(32px, calc(50vw - 560px));
   border-bottom: 1px solid #d8d8d8;
-  background: rgba(255, 250, 240, 0.92);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: #FFFAF0;
+  -webkit-backdrop-filter: blur(0px) saturate(100%);
+  backdrop-filter: blur(0px) saturate(100%);
+  box-shadow: 0 0 0 rgba(0, 29, 0, 0);
   overflow: visible;
+  transition:
+    background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-bottom-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    backdrop-filter 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    -webkit-backdrop-filter 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-header.is-scrolled {
+  background: rgba(232, 224, 208, 0.78);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border-bottom-color: rgba(0, 29, 0, 0.14);
+  box-shadow: 0 6px 20px rgba(0, 29, 0, 0.06);
 }
 
 .mobile-page-label {
@@ -832,22 +849,56 @@ main.is-page-leaving {
 .photo-stack-entry {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 10px;
+  align-items: start;
+  text-align: left;
+  gap: 12px;
   width: 100%;
 }
 
 .photo-slide-stack .photo-carousel-thumb {
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 16 / 10;
 }
 
-.photo-slide-stack .photo-carousel-thumb img {
+.photo-slide-stack .photo-carousel-thumb img,
+.photo-slide-single .photo-carousel-thumb img {
+  width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
 .photo-slide-single .photo-carousel-thumb {
   aspect-ratio: 2 / 3;
+}
+
+@media (min-width: 901px) {
+  .photo-carousel .video-track {
+    align-items: stretch;
+  }
+
+  .photo-carousel .video-item.photo-slide-stack {
+    justify-content: space-between;
+  }
+
+  .photo-carousel .video-item.photo-slide-single {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .photo-carousel .video-item.photo-slide-single .photo-carousel-thumb {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  .photo-carousel .video-item.photo-slide-single .photo-carousel-thumb img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 }
 
 .photo-slide-single .photo-carousel-thumb img {
@@ -1463,9 +1514,6 @@ body.project-modal-body {
     min-height: 58px;
     margin: 0 -20px;
     padding: 12px 20px;
-    background: rgba(255, 250, 240, 0.92);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
     overflow: visible;
   }
 
@@ -1641,6 +1689,11 @@ body.project-modal-body {
   }
 
   .video-carousel .video-item {
+    align-items: center;
+    text-align: center;
+  }
+
+  .photo-stack-entry {
     align-items: center;
     text-align: center;
   }
@@ -1992,12 +2045,12 @@ body.project-modal-body {
   height: 44px;
   padding: 0;
   border-radius: 999px;
-  border: 1px solid rgba(0, 29, 0, 0.16);
-  background: #b2eaa2;
+  border: 1px solid rgba(0, 29, 0, 0.2);
+  background: #001D00;
   -webkit-backdrop-filter: blur(16px) saturate(160%);
   backdrop-filter: blur(16px) saturate(160%);
-  box-shadow: 0 8px 22px rgba(0, 29, 0, 0.14);
-  color: #001D00;
+  box-shadow: 0 8px 22px rgba(0, 29, 0, 0.18);
+  color: #fff;
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
@@ -2026,8 +2079,8 @@ body.project-modal-body {
 
 .back-to-top:hover,
 .back-to-top:focus-visible {
-  background: #001D00;
-  color: #b2eaa2;
+  background: #0b2d0b;
+  color: #fff;
   transform: translateY(-3px) scale(1.06);
   box-shadow: 0 12px 28px rgba(0, 29, 0, 0.22);
 }
@@ -2236,12 +2289,12 @@ body.project-modal-body {
   height: 44px;
   padding: 0;
   border-radius: 999px;
-  border: 1px solid rgba(0, 29, 0, 0.16);
-  background: #b2eaa2;
+  border: 1px solid rgba(0, 29, 0, 0.2);
+  background: #001D00;
   -webkit-backdrop-filter: blur(16px) saturate(160%);
   backdrop-filter: blur(16px) saturate(160%);
-  box-shadow: 0 8px 22px rgba(0, 29, 0, 0.14);
-  color: #001D00;
+  box-shadow: 0 8px 22px rgba(0, 29, 0, 0.18);
+  color: #fff;
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
@@ -2270,8 +2323,8 @@ body.project-modal-body {
 
 .back-to-top:hover,
 .back-to-top:focus-visible {
-  background: #001D00;
-  color: #b2eaa2;
+  background: #0b2d0b;
+  color: #fff;
   transform: translateY(-3px) scale(1.06);
   box-shadow: 0 12px 28px rgba(0, 29, 0, 0.22);
 }
