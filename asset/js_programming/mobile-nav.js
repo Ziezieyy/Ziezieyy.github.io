@@ -93,4 +93,42 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
+
+  var skipPageTransition = Boolean(
+    document.querySelector("main .bio, main .work-page, main .contribution-page")
+  );
+  var mainEl = document.querySelector("main");
+  var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!skipPageTransition && mainEl && !reducedMotion) {
+    window.addEventListener("pageshow", function () {
+      mainEl.classList.remove("is-page-leaving");
+    });
+
+    header.querySelectorAll("a[href]").forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        if (
+          event.defaultPrevented ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey ||
+          link.target === "_blank"
+        ) {
+          return;
+        }
+
+        var href = link.getAttribute("href");
+        if (!href || href.charAt(0) === "#" || link.getAttribute("aria-current") === "page") {
+          return;
+        }
+
+        event.preventDefault();
+        mainEl.classList.add("is-page-leaving");
+        window.setTimeout(function () {
+          window.location.href = href;
+        }, 170);
+      });
+    });
+  }
 })();
