@@ -45,6 +45,22 @@
     wordmark.dataset.fullText = wordmark.textContent.trim();
   }
 
+  if (wordmark && pageLabel && !wordmark.querySelector(".wordmark-text")) {
+    var textSpan = document.createElement("span");
+    textSpan.className = "wordmark-text";
+    textSpan.textContent = wordmark.dataset.fullText || "zakwan norman";
+
+    var iconImg = document.createElement("img");
+    iconImg.className = "wordmark-icon";
+    iconImg.src = "asset/images/favicon_io/apple-touch-icon.png";
+    iconImg.alt = "";
+    iconImg.setAttribute("aria-hidden", "true");
+
+    wordmark.textContent = "";
+    wordmark.appendChild(textSpan);
+    wordmark.appendChild(iconImg);
+  }
+
   function syncHeaderLabel() {
     header.classList.toggle("is-scrolled", window.scrollY > 6);
 
@@ -61,10 +77,7 @@
 
     if (wordmark && pageLabel) {
       var isMobile = window.matchMedia && window.matchMedia("(max-width: 640px)").matches;
-      wordmark.textContent =
-        scrolledPast && isMobile
-          ? "ZN."
-          : wordmark.dataset.fullText || "zakwan norman";
+      wordmark.classList.toggle("is-collapsed-icon", Boolean(scrolledPast && isMobile));
     }
   }
 
