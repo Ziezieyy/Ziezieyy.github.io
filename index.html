@@ -249,6 +249,43 @@
         }, 2000);
       })();
     </script>
+    <script>
+      (function () {
+        var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var section = document.querySelector(".bio-qualities");
+        var cards = Array.prototype.slice.call(document.querySelectorAll(".quality-card"));
+        if (reducedMotion || !section || !cards.length || !("IntersectionObserver" in window)) return;
+
+        document.documentElement.classList.add("reveal-ready");
+
+        cards.forEach(function (card, index) {
+          card.style.setProperty("--card-index", String(index));
+        });
+
+        function revealCards() {
+          cards.forEach(function (card, index) {
+            card.classList.add("is-visible");
+            window.setTimeout(function () {
+              card.classList.add("is-settled");
+            }, 760 + index * 70);
+          });
+        }
+
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                revealCards();
+                observer.disconnect();
+              }
+            });
+          },
+          { threshold: 0.14 }
+        );
+
+        observer.observe(section);
+      })();
+    </script>
     <script src="asset/js_programming/mobile-nav.js" defer></script>
   </body>
 </html>
