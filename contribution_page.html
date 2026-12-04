@@ -549,6 +549,7 @@
       hidden
     >
       <div class="backdrop-frost archivement-frost contribution-frost" id="contribution-frost" aria-hidden="true"></div>
+      <div class="modal-spinner" aria-hidden="true"></div>
 
       <div class="glass-viewport archivement-viewport">
         <div class="backdrop-dismiss" data-close-modal aria-label="Close image preview"></div>
@@ -607,17 +608,17 @@
           closeBtn.style.willChange = "";
         }
 
-        function animateOpen(trigger) {
+        function animateOpen(trigger, backdropAlreadyShown) {
           if (reducedMotion || !sheet.animate) {
             sheet.style.visibility = "";
             sheet.style.opacity = "";
+            if (frost) frost.style.opacity = "";
+            closeBtn.style.opacity = "";
             closeBtn.focus();
             return;
           }
 
-          clearAnims(frost);
           clearAnims(sheet);
-          clearAnims(closeBtn);
 
           sheet.style.visibility = "visible";
           sheet.style.opacity = "";
@@ -631,17 +632,30 @@
           var dx = (firstRect.left + firstRect.width / 2) - (lastRect.left + lastRect.width / 2);
           var dy = (firstRect.top + firstRect.height / 2) - (lastRect.top + lastRect.height / 2);
 
-          if (frost) frost.style.willChange = "opacity";
-          sheet.style.willChange = "transform, opacity";
-          closeBtn.style.willChange = "transform, opacity";
+          if (!backdropAlreadyShown) {
+            clearAnims(frost);
+            clearAnims(closeBtn);
+            if (frost) frost.style.willChange = "opacity";
+            closeBtn.style.willChange = "transform, opacity";
 
-          if (frost) {
-            frost.animate([{ opacity: 0 }, { opacity: 1 }], {
-              duration: 380,
-              easing: FROST_EASE,
-              fill: "forwards"
-            });
+            if (frost) {
+              frost.animate([{ opacity: 0 }, { opacity: 1 }], {
+                duration: 380,
+                easing: FROST_EASE,
+                fill: "forwards"
+              });
+            }
+
+            closeBtn.animate(
+              [
+                { opacity: 0, transform: "translateX(-50%) scale(0.88)" },
+                { opacity: 1, transform: "translateX(-50%) scale(1)" }
+              ],
+              { duration: 340, delay: 90, easing: SPRING, fill: "forwards" }
+            );
           }
+
+          sheet.style.willChange = "transform, opacity";
 
           var sheetAnim = sheet.animate(
             [
@@ -663,24 +677,17 @@
 
           sheetAnim.onfinish = resetWillChange;
 
-          closeBtn.animate(
-            [
-              { opacity: 0, transform: "translateX(-50%) scale(0.88)" },
-              { opacity: 1, transform: "translateX(-50%) scale(1)" }
-            ],
-            { duration: 340, delay: 90, easing: SPRING, fill: "forwards" }
-          );
-
           closeBtn.focus();
         }
 
-        function runOpenWhenReady(trigger, token) {
+        function runOpenWhenReady(trigger, token, backdropAlreadyShown) {
           var finish = function () {
             if (token !== openToken || modal.hidden) return;
+            modal.classList.remove("is-loading");
             previewImg.style.opacity = "1";
             requestAnimationFrame(function () {
               if (token !== openToken || modal.hidden) return;
-              animateOpen(trigger);
+              animateOpen(trigger, backdropAlreadyShown);
             });
           };
 
@@ -707,21 +714,40 @@
           if (!reducedMotion && sheet.animate) {
             sheet.style.visibility = "hidden";
           }
-          if (frost) {
-            frost.style.opacity = "0";
-          }
-          closeBtn.style.opacity = "0";
 
           previewImg.alt = alt;
           modal.hidden = false;
           document.body.style.overflow = "hidden";
 
           if (previewImg.getAttribute("src") === src && previewImg.complete) {
-            runOpenWhenReady(trigger, token);
+            modal.classList.remove("is-loading");
+            if (frost) frost.style.opacity = "0";
+            closeBtn.style.opacity = "0";
+            runOpenWhenReady(trigger, token, false);
           } else {
+            modal.classList.add("is-loading");
             previewImg.style.opacity = "0";
+            if (!reducedMotion && frost && frost.animate) {
+              frost.animate([{ opacity: 0 }, { opacity: 1 }], {
+                duration: 240,
+                easing: FROST_EASE,
+                fill: "forwards"
+              });
+            }
+            if (!reducedMotion && closeBtn.animate) {
+              closeBtn.animate(
+                [
+                  { opacity: 0, transform: "translateX(-50%) scale(0.88)" },
+                  { opacity: 1, transform: "translateX(-50%) scale(1)" }
+                ],
+                { duration: 240, easing: SPRING, fill: "forwards" }
+              );
+            }
             previewImg.onload = function () {
-              runOpenWhenReady(trigger, token);
+              runOpenWhenReady(trigger, token, true);
+            };
+            previewImg.onerror = function () {
+              modal.classList.remove("is-loading");
             };
             previewImg.src = src;
           }
@@ -731,10 +757,12 @@
           if (isClosingModal || modal.hidden) return;
           isClosingModal = true;
           openToken += 1;
+          var wasLoading = modal.classList.contains("is-loading");
+          modal.classList.remove("is-loading");
 
           var returnTarget = activeTrigger;
 
-          if (reducedMotion || !sheet.animate || !returnTarget) {
+          if (reducedMotion || !sheet.animate || !returnTarget || wasLoading) {
             clearAnims(frost);
             clearAnims(sheet);
             clearAnims(closeBtn);

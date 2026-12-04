@@ -1221,7 +1221,7 @@ body.project-modal-body {
 
 .flip-proxy {
   position: fixed;
-  z-index: 6;
+  z-index: 125;
   pointer-events: none;
   overflow: hidden;
   transform-origin: top left;
@@ -2019,6 +2019,38 @@ body.project-modal-body {
   cursor: pointer;
 }
 
+.modal-spinner {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 250, 240, 0.28);
+  border-top-color: #FFFAF0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+  animation: modalSpin 0.75s linear infinite;
+}
+
+.archivement-modal.is-loading .modal-spinner {
+  opacity: 1;
+}
+
+.archivement-modal.is-loading .archivement-sheet {
+  visibility: hidden;
+  opacity: 0;
+}
+
+@keyframes modalSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .archivement-single-preview {
   display: flex;
   justify-content: center;
@@ -2433,6 +2465,38 @@ body.project-modal-body {
 .archivement-glass-close {
   z-index: 10;
   cursor: pointer;
+}
+
+.modal-spinner {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 250, 240, 0.28);
+  border-top-color: #FFFAF0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+  animation: modalSpin 0.75s linear infinite;
+}
+
+.archivement-modal.is-loading .modal-spinner {
+  opacity: 1;
+}
+
+.archivement-modal.is-loading .archivement-sheet {
+  visibility: hidden;
+  opacity: 0;
+}
+
+@keyframes modalSpin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .archivement-single-preview {

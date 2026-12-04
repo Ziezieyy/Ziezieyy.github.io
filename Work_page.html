@@ -13,31 +13,6 @@
     <link rel="icon" type="image/png" sizes="16x16" href="asset/images/favicon_io/favicon-16x16.png">
     <link rel="icon" href="asset/images/favicon_io/favicon.ico">
     <link rel="stylesheet" href="asset/css_art_color/style.css">
-    <script>
-      (function () {
-        try {
-          var y = sessionStorage.getItem("returnScrollY");
-          if (y !== null) {
-            sessionStorage.removeItem("returnScrollY");
-            document.addEventListener("DOMContentLoaded", function () {
-              var html = document.documentElement;
-              var prev = html.style.scrollBehavior;
-              html.style.scrollBehavior = "auto";
-              window.scrollTo(0, parseFloat(y) || 0);
-              requestAnimationFrame(function () {
-                html.style.scrollBehavior = prev;
-              });
-            });
-          }
-          document.addEventListener("click", function (event) {
-            var link = event.target.closest('a[href="project1_page.html"]');
-            if (link) {
-              sessionStorage.setItem("workScrollY", String(window.scrollY || 0));
-            }
-          });
-        } catch (e) {}
-      })();
-    </script>
   </head>
   <body class="work-page-body">
     <header class="site-header">
@@ -83,7 +58,8 @@
               <li class="project-item">
                 <a
                   class="project-thumb"
-                  href="project1_page.html"
+                  id="work-project-thumb"
+                  href="#project-1"
                   aria-label="View Faculty Club Event Management System (Website reimagined) project details"
                 >
                   <img
@@ -93,7 +69,7 @@
                 </a>
                 <div class="project-meta">
                   <p class="eyebrow">UTeM · Workshop 1</p>
-                  <a class="project-title" href="project1_page.html">
+                  <a class="project-title" href="#project-1">
                     Faculty Club Event Management System (Website reimagined)
                     <span aria-hidden="true">↗</span>
                   </a>
@@ -799,6 +775,377 @@
         setPosition(0, false);
         updateDots();
         scheduleNext();
+      })();
+    </script>
+
+    <div
+      class="archivement-modal"
+      id="project-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="project-title"
+      hidden
+    >
+      <div class="backdrop-frost" id="backdrop-frost" aria-hidden="true"></div>
+
+      <div class="glass-viewport">
+        <div
+          class="backdrop-dismiss"
+          data-close-project
+          aria-label="Close project and return to Work page"
+        ></div>
+
+        <section
+          class="project-glass-sheet"
+          id="project-1"
+          aria-labelledby="project-title"
+        >
+          <div class="section-label">
+            <span>Project 01</span>
+            <h2 class="section-heading" id="project-title">
+              Faculty Club Event Management System (Website reimagined)
+            </h2>
+          </div>
+
+          <div class="section-body">
+            <div class="project-hero" id="project-hero">
+              <img
+                src="asset/images/fcems-preview.jpg"
+                alt="Faculty Club Event Management System login and portal overview interface"
+              >
+            </div>
+
+            <p class="lead">
+              A local web interface designed to manage faculty club organizers, event proposals,
+              approvals, participant registrations, attendance tracking, and analytical summary reports. <br>
+              <br>
+              This project was devloped and originally meant to run in Command Line Interface (CLI)
+              as part of a workshop at Universiti Teknikal Malaysia Melaka (UTeM)
+              to enhance the management of faculty club events and streamline the overall event management process.
+            </p>
+
+            <ul class="records">
+              <li>
+                <span class="record-name">Context</span>
+                <span class="record-result">UTeM · Workshop 1</span>
+              </li>
+              <li>
+                <span class="record-name">Admin Portal</span>
+                <span class="record-result">Manage organizers, approve events, inspect participants &amp; generate summary reports</span>
+              </li>
+              <li>
+                <span class="record-name">Organizer Portal</span>
+                <span class="record-result">Propose events, register participants, mark attendance &amp; view event reports</span>
+              </li>
+            </ul>
+
+            <div class="project-subsection" aria-labelledby="software-systems-title">
+              <div class="section-label">
+                <h3 class="section-heading" id="software-systems-title">software &amp; systems</h3>
+                <span>used</span>
+              </div>
+
+              <ul class="stack-grid" aria-label="Software and systems used">
+                <li class="stack-chip">
+                  <img src="asset/images/icon/cpp_icon.png" alt="C++">
+                  <span>C++</span>
+                </li>
+                <li class="stack-chip">
+                  <img src="asset/images/icon/html_icon.png" alt="HTML">
+                  <span>HTML</span>
+                </li>
+                <li class="stack-chip">
+                  <img src="asset/images/icon/js_icon.webp" alt="JavaScript">
+                  <span>JavaScript</span>
+                </li>
+                <li class="stack-chip">
+                  <img src="asset/images/icon/mysql_icon.svg" alt="MySQL">
+                  <span>MySQL</span>
+                </li>
+                <li class="stack-chip">
+                  <img src="asset/images/icon/xampp_icon.png" alt="XAMPP">
+                  <span>XAMPP</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <button
+        type="button"
+        class="glass-close"
+        id="glass-close"
+        aria-label="Close project details and return to Work page"
+      >
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <script>
+      (function () {
+        var SPRING = "cubic-bezier(0.32, 0.72, 0, 1)";
+        var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        var modal = document.getElementById("project-modal");
+        var thumbEl = document.getElementById("work-project-thumb");
+        var heroEl = document.getElementById("project-hero");
+        var sheetEl = document.getElementById("project-1");
+        var frostEl = document.getElementById("backdrop-frost");
+        var closeBtn = document.getElementById("glass-close");
+        if (!modal || !thumbEl || !heroEl || !sheetEl || !frostEl || !closeBtn) return;
+
+        var isClosing = false;
+        var activeProxy = null;
+        var openAnims = [];
+        var activeTrigger = null;
+
+        function createProxy(rect) {
+          var proxy = document.createElement("div");
+          proxy.className = "flip-proxy";
+          proxy.style.left = rect.left + "px";
+          proxy.style.top = rect.top + "px";
+          proxy.style.width = rect.width + "px";
+          proxy.style.height = rect.height + "px";
+          var img = document.createElement("img");
+          img.src = "asset/images/fcems-preview.jpg";
+          img.alt = "";
+          proxy.appendChild(img);
+          document.body.appendChild(proxy);
+          return proxy;
+        }
+
+        function cleanupOpen() {
+          heroEl.style.opacity = "";
+          thumbEl.style.visibility = "";
+          openAnims.forEach(function (a) {
+            a.cancel();
+          });
+          openAnims = [];
+          if (activeProxy && activeProxy.parentNode) {
+            activeProxy.parentNode.removeChild(activeProxy);
+          }
+          activeProxy = null;
+        }
+
+        function runOpenTransition() {
+          if (reducedMotion || !heroEl.animate) {
+            closeBtn.focus();
+            return;
+          }
+
+          var firstRect = thumbEl.getBoundingClientRect();
+          var lastRect = heroEl.getBoundingClientRect();
+          if (!firstRect.width || !lastRect.width) {
+            closeBtn.focus();
+            return;
+          }
+
+          var sx = firstRect.width / lastRect.width;
+          var cropY = Math.max(0, (lastRect.height - firstRect.height / sx) / 2);
+          var dx = firstRect.left - lastRect.left;
+          var dy = firstRect.top - lastRect.top - cropY * sx;
+          var startRadius = (10 / sx).toFixed(2) + "px";
+
+          thumbEl.style.visibility = "hidden";
+          heroEl.style.opacity = "0";
+
+          var proxy = createProxy(lastRect);
+          activeProxy = proxy;
+
+          var proxyAnim = proxy.animate(
+            [
+              {
+                transform: "translate3d(" + dx + "px, " + dy + "px, 0) scale(" + sx + ")",
+                clipPath: "inset(" + cropY + "px 0px " + cropY + "px 0px round " + startRadius + ")"
+              },
+              {
+                transform: "translate3d(0, 0, 0) scale(1)",
+                clipPath: "inset(0px 0px 0px 0px round 14px)"
+              }
+            ],
+            { duration: 560, easing: SPRING, fill: "forwards" }
+          );
+
+          var frostAnim = frostEl.animate(
+            [{ opacity: 0 }, { opacity: 1 }],
+            { duration: 500, easing: SPRING, fill: "forwards" }
+          );
+
+          var sheetAnim = sheetEl.animate(
+            [
+              {
+                opacity: 0,
+                transform: "translate3d(" + (dx * 0.28) + "px, " + (dy * 0.22 + 16) + "px, 0) scale(0.93)"
+              },
+              {
+                opacity: 1,
+                transform: "translate3d(0, 0, 0) scale(1)"
+              }
+            ],
+            { duration: 560, easing: SPRING, fill: "forwards" }
+          );
+
+          var closeAnim = closeBtn.animate(
+            [
+              { opacity: 0, transform: "translateX(-50%) scale(0.84)" },
+              { opacity: 1, transform: "translateX(-50%) scale(1)" }
+            ],
+            { duration: 420, delay: 90, easing: SPRING, fill: "both" }
+          );
+
+          openAnims = [proxyAnim, frostAnim, sheetAnim, closeAnim];
+          closeBtn.focus();
+
+          proxyAnim.onfinish = function () {
+            if (!isClosing) {
+              cleanupOpen();
+            }
+          };
+        }
+
+        function openProjectModal(trigger) {
+          if (!modal.hidden && !isClosing) return;
+          isClosing = false;
+          activeTrigger = trigger || thumbEl;
+          modal.hidden = false;
+          document.body.style.overflow = "hidden";
+
+          var heroImg = heroEl.querySelector("img");
+          if (heroImg && !heroImg.complete) {
+            heroImg.addEventListener("load", function () {
+              requestAnimationFrame(runOpenTransition);
+            }, { once: true });
+          } else {
+            requestAnimationFrame(runOpenTransition);
+          }
+        }
+
+        function closeToWork(event) {
+          if (event) event.preventDefault();
+          if (isClosing || modal.hidden) return;
+          isClosing = true;
+
+          if (reducedMotion || !heroEl.animate) {
+            cleanupOpen();
+            modal.hidden = true;
+            document.body.style.overflow = "";
+            isClosing = false;
+            if (activeTrigger) activeTrigger.focus();
+            return;
+          }
+
+          var currentHeroRect = activeProxy
+            ? activeProxy.getBoundingClientRect()
+            : heroEl.getBoundingClientRect();
+
+          openAnims.forEach(function (a) {
+            a.cancel();
+          });
+          openAnims = [];
+
+          if (activeProxy && activeProxy.parentNode) {
+            activeProxy.parentNode.removeChild(activeProxy);
+            activeProxy = null;
+          }
+
+          var firstRect = thumbEl.getBoundingClientRect();
+          if (!firstRect.width || !currentHeroRect.width) {
+            heroEl.style.opacity = "";
+            thumbEl.style.visibility = "";
+            modal.hidden = true;
+            document.body.style.overflow = "";
+            isClosing = false;
+            if (activeTrigger) activeTrigger.focus();
+            return;
+          }
+
+          var realHeroRect = heroEl.getBoundingClientRect();
+          var baseRect = realHeroRect.width ? realHeroRect : currentHeroRect;
+          var sx = firstRect.width / baseRect.width;
+          var cropY = Math.max(0, (baseRect.height - firstRect.height / sx) / 2);
+          var dx = firstRect.left - baseRect.left;
+          var dy = firstRect.top - baseRect.top - cropY * sx;
+          var endRadius = (10 / sx).toFixed(2) + "px";
+
+          heroEl.style.opacity = "0";
+          thumbEl.style.visibility = "hidden";
+
+          var proxy = createProxy(baseRect);
+
+          var proxyAnim = proxy.animate(
+            [
+              {
+                transform: "translate3d(0, 0, 0) scale(1)",
+                clipPath: "inset(0px 0px 0px 0px round 14px)"
+              },
+              {
+                transform: "translate3d(" + dx + "px, " + dy + "px, 0) scale(" + sx + ")",
+                clipPath: "inset(" + cropY + "px 0px " + cropY + "px 0px round " + endRadius + ")"
+              }
+            ],
+            { duration: 500, easing: SPRING, fill: "forwards" }
+          );
+
+          var sheetAnim = sheetEl.animate(
+            [
+              { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
+              {
+                opacity: 0,
+                transform: "translate3d(" + (dx * 0.22) + "px, " + (dy * 0.16 + 10) + "px, 0) scale(0.94)"
+              }
+            ],
+            { duration: 360, easing: SPRING, fill: "forwards" }
+          );
+
+          var frostAnim = frostEl.animate(
+            [{ opacity: 1 }, { opacity: 0 }],
+            { duration: 460, easing: SPRING, fill: "forwards" }
+          );
+
+          var closeAnim = closeBtn.animate(
+            [
+              { opacity: 1, transform: "translateX(-50%) scale(1)" },
+              { opacity: 0, transform: "translateX(-50%) scale(0.84)" }
+            ],
+            { duration: 240, easing: "ease-out", fill: "forwards" }
+          );
+
+          proxyAnim.onfinish = function () {
+            proxyAnim.cancel();
+            sheetAnim.cancel();
+            frostAnim.cancel();
+            closeAnim.cancel();
+            heroEl.style.opacity = "";
+            thumbEl.style.visibility = "";
+            if (proxy.parentNode) proxy.parentNode.removeChild(proxy);
+            modal.hidden = true;
+            document.body.style.overflow = "";
+            isClosing = false;
+            if (activeTrigger) activeTrigger.focus();
+          };
+        }
+
+        document.querySelectorAll('a[href="#project-1"]').forEach(function (link) {
+          link.addEventListener("click", function (event) {
+            event.preventDefault();
+            openProjectModal(link);
+          });
+        });
+
+        closeBtn.addEventListener("click", closeToWork);
+
+        modal.querySelectorAll("[data-close-project]").forEach(function (el) {
+          el.addEventListener("click", closeToWork);
+        });
+
+        window.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && !modal.hidden) {
+            closeToWork();
+          }
+        });
       })();
     </script>
     <script src="asset/js_programming/mobile-nav.js" defer></script>

@@ -301,6 +301,7 @@
       hidden
     >
       <div class="backdrop-frost archivement-frost" id="archivement-frost" aria-hidden="true"></div>
+      <div class="modal-spinner" aria-hidden="true"></div>
 
       <div class="glass-viewport archivement-viewport">
         <div class="backdrop-dismiss" data-close-modal aria-label="Close certificate preview"></div>
@@ -342,6 +343,7 @@
 
         var isClosingModal = false;
         var activeTrigger = null;
+        var openToken = 0;
 
         function clearAnims(el) {
           if (el && el.getAnimations) {
@@ -351,79 +353,134 @@
           }
         }
 
-        function animateOpen(trigger) {
+        function animateOpen(trigger, backdropAlreadyShown) {
           if (reducedMotion || !sheet.animate) {
+            sheet.style.visibility = "";
+            sheet.style.opacity = "";
+            if (frost) frost.style.opacity = "";
+            closeBtn.style.opacity = "";
             closeBtn.focus();
             return;
           }
 
-          clearAnims(frost);
           clearAnims(sheet);
-          clearAnims(closeBtn);
+          sheet.style.visibility = "visible";
+          sheet.style.opacity = "";
 
           var firstRect = trigger.getBoundingClientRect();
           var lastRect = sheet.getBoundingClientRect();
-          var sx = Math.max(0.08, firstRect.width / lastRect.width);
-          var sy = Math.max(0.08, firstRect.height / lastRect.height);
+          var scale = Math.max(
+            0.2,
+            Math.min(firstRect.width / lastRect.width, firstRect.height / lastRect.height)
+          );
           var dx = (firstRect.left + firstRect.width / 2) - (lastRect.left + lastRect.width / 2);
           var dy = (firstRect.top + firstRect.height / 2) - (lastRect.top + lastRect.height / 2);
 
-          if (frost) {
-            frost.animate([{ opacity: 0 }, { opacity: 1 }], {
-              duration: 420,
-              easing: SPRING,
-              fill: "forwards"
-            });
+          if (!backdropAlreadyShown) {
+            clearAnims(frost);
+            clearAnims(closeBtn);
+            if (frost) {
+              frost.animate([{ opacity: 0 }, { opacity: 1 }], {
+                duration: 380,
+                easing: SPRING,
+                fill: "forwards"
+              });
+            }
+            closeBtn.animate(
+              [
+                { opacity: 0, transform: "translateX(-50%) scale(0.88)" },
+                { opacity: 1, transform: "translateX(-50%) scale(1)" }
+              ],
+              { duration: 340, delay: 90, easing: SPRING, fill: "forwards" }
+            );
           }
 
           sheet.animate(
             [
               {
                 opacity: 0,
-                transform: "translate3d(" + dx + "px, " + dy + "px, 0) scale(" + sx + ", " + sy + ")"
+                transform: "translate3d(" + dx + "px, " + dy + "px, 0) scale(" + scale + ")"
               },
               {
                 opacity: 1,
-                transform: "translate3d(0, 0, 0) scale(1, 1)"
+                offset: 0.35
+              },
+              {
+                opacity: 1,
+                transform: "translate3d(0, 0, 0) scale(1)"
               }
             ],
-            { duration: 500, easing: SPRING, fill: "forwards" }
-          );
-
-          closeBtn.animate(
-            [
-              { opacity: 0, transform: "translateX(-50%) scale(0.84)" },
-              { opacity: 1, transform: "translateX(-50%) scale(1)" }
-            ],
-            { duration: 360, delay: 120, easing: SPRING, fill: "forwards" }
+            { duration: 480, easing: SPRING, fill: "forwards" }
           );
 
           closeBtn.focus();
         }
 
+        function runOpenWhenReady(trigger, token, backdropAlreadyShown) {
+          var finish = function () {
+            if (token !== openToken || modal.hidden) return;
+            modal.classList.remove("is-loading");
+            previewImg.style.opacity = "1";
+            requestAnimationFrame(function () {
+              if (token !== openToken || modal.hidden) return;
+              animateOpen(trigger, backdropAlreadyShown);
+            });
+          };
+
+          if (previewImg.decode) {
+            previewImg.decode().then(finish, finish);
+          } else {
+            finish();
+          }
+        }
+
         function openCertModal(trigger) {
           isClosingModal = false;
           activeTrigger = trigger;
+          openToken += 1;
+          var token = openToken;
 
           var src = trigger.getAttribute("data-cert-src") || "";
           var alt = trigger.getAttribute("data-cert-alt") || "";
+
+          clearAnims(frost);
+          clearAnims(sheet);
+          clearAnims(closeBtn);
 
           previewImg.alt = alt;
           modal.hidden = false;
           document.body.style.overflow = "hidden";
 
           if (previewImg.getAttribute("src") === src && previewImg.complete) {
-            previewImg.style.opacity = "1";
-            requestAnimationFrame(function () {
-              animateOpen(trigger);
-            });
+            modal.classList.remove("is-loading");
+            if (!reducedMotion && sheet.animate) {
+              sheet.style.visibility = "hidden";
+            }
+            runOpenWhenReady(trigger, token, false);
           } else {
+            modal.classList.add("is-loading");
             previewImg.style.opacity = "0";
-            previewImg.onload = function () {
-              previewImg.style.opacity = "1";
-              requestAnimationFrame(function () {
-                animateOpen(trigger);
+            if (!reducedMotion && frost && frost.animate) {
+              frost.animate([{ opacity: 0 }, { opacity: 1 }], {
+                duration: 240,
+                easing: SPRING,
+                fill: "forwards"
               });
+            }
+            if (!reducedMotion && closeBtn.animate) {
+              closeBtn.animate(
+                [
+                  { opacity: 0, transform: "translateX(-50%) scale(0.88)" },
+                  { opacity: 1, transform: "translateX(-50%) scale(1)" }
+                ],
+                { duration: 240, easing: SPRING, fill: "forwards" }
+              );
+            }
+            previewImg.onload = function () {
+              runOpenWhenReady(trigger, token, true);
+            };
+            previewImg.onerror = function () {
+              modal.classList.remove("is-loading");
             };
             previewImg.src = src;
           }
@@ -432,13 +489,19 @@
         function closeCertModal() {
           if (isClosingModal || modal.hidden) return;
           isClosingModal = true;
+          openToken += 1;
+          var wasLoading = modal.classList.contains("is-loading");
+          modal.classList.remove("is-loading");
 
           var returnTarget = activeTrigger;
 
-          if (reducedMotion || !sheet.animate || !returnTarget) {
+          if (reducedMotion || !sheet.animate || !returnTarget || wasLoading) {
             clearAnims(frost);
             clearAnims(sheet);
             clearAnims(closeBtn);
+            sheet.style.visibility = "";
+            if (frost) frost.style.opacity = "";
+            closeBtn.style.opacity = "";
             modal.hidden = true;
             document.body.style.overflow = "";
             isClosingModal = false;
